@@ -35,3 +35,6 @@ Cada registro guarda: nombre, WhatsApp, correo, perfil, con qué quiere ayuda, p
 | `index.html` | La página completa (estilos y código incluidos) |
 | `config.js` | Destino del formulario y datos del aviso de privacidad |
 | `google-apps-script.gs` | Script para recibir los registros en Google Sheets |
+| `assets/diana-logo.svg` | Logo de Diana en vector (para web, impresos o editar) |
+| `assets/diana-logo-640.png` | Logo en 640×640 para la foto de perfil de WhatsApp Business y redes |
+| `assets/apple-touch-icon.png` | Ícono para cuando guardan la página en el celular |
