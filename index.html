@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diana · Tu asistente tributaria</title>
+<meta name="description" content="Diana lleva tus cuentas por WhatsApp, te avisa fechas y topes de impuestos, y un contador revisa lo importante. Para independientes y pequeños negocios en Colombia.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%233a1d5c'/%3E%3Ctext x='16' y='22.5' text-anchor='middle' font-family='Arial' font-weight='700' font-size='18' fill='%23ff8a5c'%3Ed%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cercana y tranquila, como una amiga que sabe de impuestos; nada de lenguaje de entidad pública.
+   IDEA: la página se comporta como una conversación de WhatsApp con alguien que ya tiene todo en orden.
+   PICTURE: el chat de ejemplo con Diana, grande, al lado del titular.
+   COLOUR and TYPE: ciruela profundo dominante, lila claro de fondo, coral como acento; Sora para títulos, Inter para texto.
+   LAYOUT: titular y chat arriba; luego bandas a todo el ancho que alternan lila y ciruela, terminando en el formulario. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f1fb,#160b24);--card:light-dark(#ffffff,#22132f);--ink:light-dark(#1f1230,#f3ecfa);--muted:light-dark(#5f5270,#b9aac8);
+--line:light-dark(#e4d9ef,#3a2a4a);--plum:#3a1d5c;--plum-ink:#f6f1fb;--coral:light-dark(#e8562a,#ff8a5c);--coral-bg:light-dark(#ffe9df,#3d1e18);
+--soft:light-dark(#ece2f6,#2a1a3b);--chat:light-dark(#efe7dd,#1b1226);--me:light-dark(#d9fdd3,#1f4a2a);--her:light-dark(#ffffff,#2c1d3a);--ok:light-dark(#1f7a4f,#6fd3a0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.08;text-wrap:balance;margin:0 0 .5em}
+h2{font-size:clamp(28px,3.4vw,40px)}h3{font-size:19px;line-height:1.25}
+p{margin:0 0 1em}a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(48px,6vw,88px) max(5vw,18px)}
+.muted{color:var(--muted)}.small{font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;background:var(--coral);color:#fff;font:600 16px Inter,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn:hover{filter:brightness(1.07)}.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(5vw,18px)}
+.logo{display:flex;align-items:center;gap:10px;font:700 22px Sora,sans-serif;text-decoration:none}
+.logo i{width:34px;height:34px;border-radius:10px;background:var(--plum);color:#ff8a5c;display:grid;place-items:center;font-style:normal;font-size:19px}
+.top nav{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.top nav a:not(.btn){text-decoration:none;color:var(--muted);padding:8px 10px;border-radius:8px}
+.top nav a:not(.btn):hover{color:var(--ink)}
+.top .btn{min-height:42px;padding:0 18px;font-size:15px}
+@media(max-width:760px){.top nav a:not(.btn){display:none}}
+</style>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#inicio"><i>d</i>Diana</a>
+  <nav><a href="#como">Cómo funciona</a><a href="#planes">Planes</a><a href="#contadores">Contadores</a><a href="#preguntas">Preguntas</a><a class="btn" href="#lista">Unirme a la lista</a></nav>
+</div></header>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.hero h1{font-size:clamp(38px,5.4vw,60px);letter-spacing:-.02em}
+.hero .lead{font-size:clamp(17px,1.6vw,20px);color:var(--muted);max-width:34em}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 18px}
+.notdian{display:inline-flex;gap:8px;align-items:center;font-size:14px;color:var(--muted);background:var(--soft);padding:8px 14px;border-radius:999px}
+.notdian b{color:var(--ink)}
+.phone{background:var(--plum);border-radius:34px;padding:12px;box-shadow:0 30px 60px -30px rgba(58,29,92,.55);max-width:440px;justify-self:center;width:100%}
+.screen{background:var(--chat);border-radius:24px;overflow:hidden}
+.ph-head{display:flex;align-items:center;gap:10px;padding:14px 16px;background:var(--card);border-bottom:1px solid var(--line)}
+.ph-head i{width:36px;height:36px;border-radius:50%;background:var(--plum);color:#ff8a5c;display:grid;place-items:center;font:700 17px Sora,sans-serif;font-style:normal}
+.ph-head b{display:block;font-size:15px}.ph-head span{font-size:12.5px;color:var(--ok)}
+.msgs{display:flex;flex-direction:column;gap:8px;padding:16px 14px 18px;min-height:380px}
+.m{max-width:84%;padding:9px 12px;border-radius:12px;font-size:14.5px;line-height:1.45;box-shadow:0 1px 0 rgba(0,0,0,.06);opacity:0;transform:translateY(6px);animation:in .45s ease forwards}
+.m.me{align-self:flex-end;background:var(--me);border-top-right-radius:4px}
+.m.her{align-self:flex-start;background:var(--her);border-top-left-radius:4px}
+.m small{display:block;text-align:right;font-size:11px;color:var(--muted);margin-top:2px}
+.file{display:flex;align-items:center;gap:8px;background:light-dark(rgba(0,0,0,.05),rgba(255,255,255,.08));padding:8px 10px;border-radius:8px;margin-bottom:6px;font-size:13px}
+.file svg{flex:none}
+.tag{display:inline-block;font-size:12px;font-weight:600;color:var(--ok);margin-top:4px}
+.m:nth-child(1){animation-delay:.2s}.m:nth-child(2){animation-delay:.9s}.m:nth-child(3){animation-delay:1.6s}.m:nth-child(4){animation-delay:2.4s}.m:nth-child(5){animation-delay:3.1s}
+@keyframes in{to{opacity:1;transform:none}}
+.example{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.phone{max-width:420px}}
+</style>
+<section class="band" id="inicio"><div class="wrap hero">
+  <div>
+    <h1>Tus impuestos, en orden desde tu WhatsApp.</h1>
+    <p class="lead">Diana es tu asistente tributaria. Lleva tus cuentas, te avisa fechas y topes antes de que sea tarde, y un contador de verdad revisa lo importante. Para independientes y pequeños negocios en Colombia.</p>
+    <div class="acts"><a class="btn" href="#lista">Quiero a Diana</a><a class="btn ghost" href="#como">Ver cómo funciona</a></div>
+    <span class="notdian"><b>Diana no es la DIAN.</b> Es un servicio privado que te ayuda a cumplir con ella.</span>
+  </div>
+  <div>
+    <div class="phone" role="img" aria-label="Conversación de ejemplo con Diana por WhatsApp"><div class="screen">
+      <div class="ph-head"><i>d</i><div><b>Diana</b><span>en línea</span></div></div>
+      <div class="msgs">
+        <div class="m me"><div class="file"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>cuenta-de-cobro-noviembre.pdf</div>Te mando la cuenta de cobro de este mes<small>9:41</small></div>
+        <div class="m her">Listo, la registré: $4.800.000 de honorarios. En el año llevas $52.300.000.<small>9:41</small></div>
+        <div class="m her">A este ritmo vas a pasar el tope para declarar renta. Te preparo desde ya lo que vas a necesitar para que no te tome por sorpresa.<small>9:42</small></div>
+        <div class="m me">Gracias. ¿Y la seguridad social de este mes?<small>9:43</small></div>
+        <div class="m her">Ya está calculada con tu ingreso de noviembre y Andrea, tu contadora, la revisó. ¿Te envío el enlace para pagarla?<span class="tag">Revisado por contador</span><small>9:43</small></div>
+      </div>
+    </div></div>
+    <p class="example">Conversación de ejemplo. Las cifras son ilustrativas.</p>
+  </div>
+</div></section>
+
+<style>
+.pains{background:var(--plum);color:var(--plum-ink)}
+.pains .muted{color:#c9b6df}
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.pain{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:22px}
+.pain q{display:block;font:600 20px/1.3 Sora,sans-serif;quotes:"«" "»";margin-bottom:10px}
+.pain p{margin:0;color:#d9c9ea;font-size:15.5px}
+@media(max-width:860px){.pgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band pains"><div class="wrap">
+  <h2>Las preguntas que llegan cada mes</h2>
+  <p class="muted">Ser independiente es bueno hasta que hay que hacer cuentas con la DIAN.</p>
+  <div class="pgrid">
+    <div class="pain"><q>¿Me toca facturar electrónicamente?</q><p>Depende de tus ingresos, de si eres responsable de IVA y de a quién le vendes. Diana lo revisa contigo y te avisa si cambia.</p></div>
+    <div class="pain"><q>¿Este año debo declarar renta?</q><p>Hay topes de ingresos, patrimonio, consumos y consignaciones. Diana los vigila durante el año, no en agosto.</p></div>
+    <div class="pain"><q>¿Cuánto pago y cuándo?</q><p>Seguridad social, retenciones, declaraciones. Diana te recuerda cada fecha según tu NIT y te dice cuánto, con tiempo.</p></div>
+  </div>
+</div></section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:30px;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;position:relative}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--coral-bg);color:var(--coral);font:700 17px Sora,sans-serif;margin-bottom:14px}
+.step p{margin:0;color:var(--muted);font-size:15.5px}
+@media(max-width:960px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="como"><div class="wrap">
+  <h2>Cómo funciona</h2>
+  <p class="muted">Sin apps nuevas ni software contable. Todo pasa en el chat que ya usas.</p>
+  <div class="steps">
+    <div class="step"><h3>Le escribes a Diana</h3><p>Le mandas fotos o PDF de tus facturas, cuentas de cobro y gastos, o le preguntas lo que necesites.</p></div>
+    <div class="step"><h3>Diana lleva tus cuentas</h3><p>Registra ingresos y gastos, y sabe en qué vas frente a cada tope y cada obligación.</p></div>
+    <div class="step"><h3>Te avisa a tiempo</h3><p>Fechas según tu NIT, valores a pagar y cambios que te afectan, antes de que se vuelvan multa.</p></div>
+    <div class="step"><h3>Un contador revisa y tú apruebas</h3><p>Lo importante pasa por un contador. Tú apruebas y firmas; nadie presenta nada sin ti.</p></div>
+  </div>
+</div></section>
+
+<style>
+.who{background:var(--soft)}
+.wgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.wcol{background:var(--card);border-radius:18px;padding:22px;border-top:4px solid var(--line)}
+.wcol.d{border-top-color:var(--coral)}.wcol.c{border-top-color:var(--plum)}.wcol.t{border-top-color:var(--ok)}
+.wcol ul{margin:0;padding-left:18px;color:var(--muted)}.wcol li{margin-bottom:6px}
+@media(max-width:860px){.wgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band who"><div class="wrap">
+  <h2>Quién hace qué</h2>
+  <p class="muted">La IA hace lo repetitivo, una persona responde por lo importante y la última palabra es tuya.</p>
+  <div class="wgrid">
+    <div class="wcol d"><h3>Diana</h3><ul><li>Registra facturas y cuentas de cobro</li><li>Vigila topes y fechas</li><li>Responde tus dudas citando la norma</li><li>Prepara borradores y cálculos</li></ul></div>
+    <div class="wcol c"><h3>Tu contador</h3><ul><li>Revisa cálculos y declaraciones</li><li>Atiende los casos complejos</li><li>Te habla cuando lo pides</li></ul></div>
+    <div class="wcol t"><h3>Tú</h3><ul><li>Envías tus soportes</li><li>Apruebas antes de pagar o presentar</li><li>Firmas con tu firma electrónica</li></ul></div>
+  </div>
+</div></section>
+
+<style>
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px;align-items:stretch}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;display:flex;flex-direction:column}
+.plan.star{border:2px solid var(--coral);position:relative}
+.plan.star::before{content:"El más pedido";position:absolute;top:-13px;left:24px;background:var(--coral);color:#fff;font-size:12.5px;font-weight:600;padding:4px 12px;border-radius:999px}
+.plan .for{color:var(--muted);font-size:15px;margin-bottom:14px}
+.plan ul{list-style:none;padding:0;margin:0 0 22px;flex:1}
+.plan li{padding:7px 0 7px 26px;position:relative;border-top:1px solid var(--line);font-size:15.5px}
+.plan li::before{content:"";position:absolute;left:2px;top:13px;width:12px;height:7px;border-left:2.5px solid var(--ok);border-bottom:2.5px solid var(--ok);transform:rotate(-45deg)}
+.price{font:600 15px Sora,sans-serif;color:var(--coral);margin-bottom:14px}
+@media(max-width:900px){.plans{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="planes"><div class="wrap">
+  <h2>Planes</h2>
+  <p class="muted">Los primeros 100 de la lista tendrán precio de fundador. Cuéntanos en el formulario cuánto te parecería justo pagar.</p>
+  <div class="plans">
+    <div class="plan"><h3>Básico</h3><p class="for">Para independientes con pocos movimientos.</p><div class="price">Precio de fundador</div>
+      <ul><li>Registro de facturas y cuentas de cobro</li><li>Alertas de topes y fechas</li><li>Dudas resueltas por Diana</li></ul><a class="btn ghost" href="#lista" data-plan="Básico">Me interesa</a></div>
+    <div class="plan star"><h3>Completo</h3><p class="for">Para freelancers y profesionales que facturan.</p><div class="price">Precio de fundador</div>
+      <ul><li>Todo lo del Básico</li><li>Cálculo de seguridad social y retenciones</li><li>Preparación de declaraciones</li><li>Revisión de un contador</li><li>Chat con una persona cuando lo necesites</li></ul><a class="btn" href="#lista" data-plan="Completo">Me interesa</a></div>
+    <div class="plan"><h3>Negocio</h3><p class="for">Para pequeños negocios y Régimen Simple.</p><div class="price">Precio de fundador</div>
+      <ul><li>Todo lo del Completo</li><li>Facturación electrónica e IVA</li><li>Contador asignado</li></ul><a class="btn ghost" href="#lista" data-plan="Negocio">Me interesa</a></div>
+  </div>
+</div></section>
+
+<style>
+.join{background:var(--plum);color:var(--plum-ink)}
+.jgrid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,5vw,64px);align-items:start}
+.join .muted{color:#c9b6df}
+.join form .muted{color:var(--muted)}
+.join ul{padding-left:18px;color:#d9c9ea}
+form{background:var(--card);color:var(--ink);border-radius:22px;padding:clamp(20px,3vw,32px);display:grid;gap:16px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+input,select,textarea{font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px;width:100%}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}
+legend{font-weight:600;font-size:15px;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{display:inline-flex;align-items:center;gap:8px;font-weight:500;background:var(--bg);border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer}
+.chips input{width:18px;height:18px;min-height:0;margin:0;accent-color:var(--coral)}
+.chips label:has(input:checked){border-color:var(--coral);background:var(--coral-bg)}
+.consent{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;color:var(--muted)}
+.consent input{width:20px;height:20px;min-height:0;margin-top:2px;accent-color:var(--coral);flex:none}
+.err{color:var(--coral);font-size:14px;min-height:1em;margin:0}
+.done{text-align:center;padding:20px 6px}
+.done h3{font-size:24px}
+@media(max-width:860px){.jgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band join" id="lista"><div class="wrap jgrid">
+  <div>
+    <h2>Únete a la lista de espera</h2>
+    <p class="muted">Estamos abriendo Diana poco a poco. Los primeros de la lista entran antes y con precio de fundador.</p>
+    <ul><li>Te escribimos por WhatsApp cuando haya cupo</li><li>Puedes salirte cuando quieras</li><li>No te pedimos claves ni datos de la DIAN</li></ul>
+  </div>
+  <form id="f" novalidate>
+    <div id="fields">
+      <div class="two">
+        <label>Nombre<input name="nombre" autocomplete="given-name" required></label>
+        <label>WhatsApp<input name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="300 123 4567" required></label>
+      </div>
+      <label style="margin-top:14px">Correo (opcional)<input name="correo" type="email" autocomplete="email"></label>
+      <label style="margin-top:14px">¿Qué te describe mejor?
+        <select name="perfil" required>
+          <option value="">Elige una opción</option>
+          <option>Independiente o contratista por prestación de servicios</option>
+          <option>Freelancer que cobra en el exterior</option>
+          <option>Dueño de un pequeño negocio</option>
+          <option>Empleado con ingresos extra</option>
+          <option>Contador</option>
+        </select>
+      </label>
+      <fieldset style="margin-top:14px"><legend>¿Con qué quieres que Diana te ayude?</legend><div class="chips">
+        <label><input type="checkbox" name="ayuda" value="Declarar renta">Declarar renta</label>
+        <label><input type="checkbox" name="ayuda" value="Facturación electrónica">Facturación electrónica</label>
+        <label><input type="checkbox" name="ayuda" value="Seguridad social">Seguridad social</label>
+        <label><input type="checkbox" name="ayuda" value="Llevar mis cuentas">Llevar mis cuentas</label>
+        <label><input type="checkbox" name="ayuda" value="Fechas y recordatorios">Fechas y recordatorios</label>
+        <label><input type="checkbox" name="ayuda" value="Régimen Simple o IVA">Régimen Simple o IVA</label>
+      </div></fieldset>
+      <div class="two" style="margin-top:14px">
+        <label>Plan que te interesa
+          <select name="plan"><option>Básico</option><option selected>Completo</option><option>Negocio</option><option>Aún no sé</option></select>
+        </label>
+        <label>¿Cuánto pagarías al mes?
+          <select name="pago" required>
+            <option value="">Elige un rango</option>
+            <option>Menos de $20.000</option><option>$20.000 a $40.000</option><option>$40.000 a $80.000</option><option>$80.000 a $150.000</option><option>Más de $150.000</option>
+          </select>
+        </label>
+      </div>
+      <label class="consent" style="margin-top:16px"><input type="checkbox" name="consentimiento" required><span>Autorizo el tratamiento de mis datos para contactarme sobre Diana, según el <a href="#privacidad">aviso de privacidad</a>.</span></label>
+    </div>
+    <p class="err" id="err" role="alert"></p>
+    <button class="btn" type="submit" id="send">Unirme a la lista</button>
+  </form>
+</div></section>
+
+<style>
+.acc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.acc .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px}
+.acc ul{padding-left:18px;color:var(--muted)}
+@media(max-width:860px){.acc{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="contadores"><div class="wrap acc">
+  <div>
+    <h2>¿Eres contador? Trabaja con Diana</h2>
+    <p class="muted">Diana se encarga de perseguir soportes, recordar fechas y responder lo básico. Tú revisas lo importante y atiendes más clientes en menos tiempo.</p>
+    <a class="btn" href="#lista" id="soycontador">Quiero ser contador aliado</a>
+  </div>
+  <div class="card">
+    <h3>Lo que te ofrecemos</h3>
+    <ul><li>Clientes independientes que ya llegan organizados</li><li>Cada caso con sus soportes y el contexto de la conversación</li><li>Pago por cliente revisado, sin exclusividad</li></ul>
+  </div>
+</div></section>
+
+<style>
+.faq{background:var(--soft)}
+.faq .wrap{max-width:820px}
+details{background:var(--card);border-radius:16px;padding:4px 20px;margin-bottom:10px;border:1px solid var(--line)}
+summary{cursor:pointer;font:600 17px Sora,sans-serif;padding:16px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";color:var(--coral);font-size:22px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted);margin:0 0 16px}
+</style>
+<section class="band faq" id="preguntas"><div class="wrap">
+  <h2>Preguntas frecuentes</h2>
+  <details><summary>¿Diana es la DIAN?</summary><p>No. Diana es un servicio privado e independiente, sin relación con la DIAN ni con ninguna entidad pública. Te ayuda a cumplir tus obligaciones con ella. Nunca te pediremos tu contraseña de la DIAN por chat.</p></details>
+  <details><summary>¿Diana presenta mis declaraciones?</summary><p>Diana prepara todo y un contador lo revisa. Tú apruebas y firmas con tu firma electrónica. Nada se presenta ni se paga sin tu autorización.</p></details>
+  <details><summary>¿Reemplaza a un contador?</summary><p>No. Diana hace el trabajo repetitivo y un contador revisa lo importante. Si ya tienes contador, puede trabajar con Diana.</p></details>
+  <details><summary>¿Qué pasa si Diana no sabe algo?</summary><p>Te lo dice y pasa tu caso a un contador. Prefiere decir “no sé” a inventarte una respuesta.</p></details>
+  <details><summary>¿Cómo cuidan mis datos?</summary><p>Usamos tus datos solo para prestarte el servicio, conforme a la Ley 1581 de 2012 de protección de datos. Puedes pedir que los borremos cuando quieras.</p></details>
+  <details><summary>¿Cuándo empieza?</summary><p>Estamos abriendo cupos por grupos. Si te unes a la lista, te avisamos por WhatsApp cuando sea tu turno.</p></details>
+</div></section>
+
+<style>
+.foot{padding:36px max(5vw,18px);border-top:1px solid var(--line)}
+.foot .wrap{display:grid;gap:14px}
+.foot p{font-size:14px;color:var(--muted);margin:0}
+#privacidad h3{font-size:16px;margin:6px 0}
+</style>
+<footer class="foot"><div class="wrap">
+  <a class="logo" href="#inicio"><i>d</i>Diana</a>
+  <p>Diana es un servicio privado sin relación con la Dirección de Impuestos y Aduanas Nacionales (DIAN) ni con otras entidades públicas. La información de esta página es general y no reemplaza la asesoría de un contador.</p>
+  <div id="privacidad"><h3>Aviso de privacidad</h3>
+  <p>El responsable del tratamiento de tus datos es <span id="resp">[nombre del responsable]</span>, contacto <span id="respmail">[correo de contacto]</span>. Usamos tu nombre, WhatsApp, correo y respuestas solo para contactarte sobre Diana y entender qué necesitas. Puedes conocer, actualizar, rectificar o pedir que eliminemos tus datos escribiendo a ese contacto.</p></div>
+  <p>© <span id="y"></span> Diana</p>
+</div></footer>
+
+<script src="config.js"></script>
+<script>
+{
+  const cfg = Object.assign({FORM_ENDPOINT:'', WHATSAPP:'', RESPONSABLE:'', CONTACTO:''}, window.DIANA_CONFIG || {});
+  const $ = (s) => document.querySelector(s);
+  $('#y').textContent = new Date().getFullYear();
+  if (cfg.RESPONSABLE) $('#resp').textContent = cfg.RESPONSABLE;
+  if (cfg.CONTACTO) $('#respmail').textContent = cfg.CONTACTO;
+
+  const form = $('#f'), err = $('#err'), send = $('#send');
+  const plan = form.elements.plan, perfil = form.elements.perfil;
+  document.querySelectorAll('[data-plan]').forEach((a) => a.addEventListener('click', () => { plan.value = a.dataset.plan; }));
+  $('#soycontador').addEventListener('click', () => { perfil.value = 'Contador'; });
+
+  const datos = () => {
+    const fd = new FormData(form);
+    return {
+      nombre: (fd.get('nombre') || '').trim(),
+      whatsapp: (fd.get('whatsapp') || '').trim(),
+      correo: (fd.get('correo') || '').trim(),
+      perfil: fd.get('perfil') || '',
+      ayuda: fd.getAll('ayuda').join(', '),
+      plan: fd.get('plan') || '',
+      pago: fd.get('pago') || '',
+      consentimiento: fd.get('consentimiento') ? 'sí' : 'no',
+      fecha: new Date().toLocaleString('es-CO'),
+      origen: location.href.split('#')[0],
+    };
+  };
+
+  const validar = (d) => {
+    if (!d.nombre) return 'Escribe tu nombre.';
+    if (d.whatsapp.replace(/\D/g, '').length < 10) return 'Revisa tu número de WhatsApp (10 dígitos).';
+    if (d.correo && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.correo)) return 'Revisa tu correo.';
+    if (!d.perfil) return 'Cuéntanos qué te describe mejor.';
+    if (!d.pago) return 'Elige cuánto pagarías al mes.';
+    if (d.consentimiento !== 'sí') return 'Necesitamos tu autorización para contactarte.';
+    return '';
+  };
+
+  const listo = (d, nota) => {
+    const box = document.createElement('div');
+    box.className = 'done';
+    const h = document.createElement('h3'); h.textContent = `¡Listo, ${d.nombre}!`;
+    const p = document.createElement('p'); p.className = 'muted';
+    p.textContent = nota || 'Quedaste en la lista de espera. Te escribiremos por WhatsApp cuando haya cupo.';
+    box.append(h, p);
+    form.replaceChildren(box);
+  };
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const d = datos();
+    const m = validar(d);
+    err.textContent = m;
+    if (m) return;
+    send.disabled = true; send.textContent = 'Enviando…';
+    if (cfg.FORM_ENDPOINT) {
+      try {
+        if (cfg.FORM_ENDPOINT.includes('script.google.com')) {
+          // Google Apps Script no acepta la verificación previa de CORS: se envía como texto y no se lee la respuesta.
+          await fetch(cfg.FORM_ENDPOINT, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(d) });
+        } else {
+          const r = await fetch(cfg.FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(d) });
+          if (!r.ok) throw new Error(String(r.status));
+        }
+        listo(d);
+      } catch {
+        err.textContent = 'No pudimos enviar tus datos. Intenta de nuevo en un momento.';
+        send.disabled = false; send.textContent = 'Unirme a la lista';
+      }
+    } else if (cfg.WHATSAPP) {
+      const txt = `Hola, quiero unirme a la lista de espera de Diana.\nNombre: ${d.nombre}\nPerfil: ${d.perfil}\nMe interesa: ${d.ayuda || 'por definir'}\nPlan: ${d.plan}\nPagaría: ${d.pago}`;
+      const a = document.createElement('a');
+      a.href = `https://wa.me/${cfg.WHATSAPP.replace(/\D/g, '')}?text=${encodeURIComponent(txt)}`;
+      a.target = '_blank'; a.rel = 'noopener'; a.className = 'btn'; a.textContent = 'Enviar por WhatsApp';
+      listo(d, 'Último paso: envía el mensaje que te preparamos por WhatsApp para quedar en la lista.');
+      form.querySelector('.done').append(a);
+    } else {
+      listo(d, 'Vista previa: el formulario funciona, pero aún no está conectado a ningún destino, así que estos datos no se guardaron.');
+    }
+  });
+}
+</script>
+</body>
+</html>
