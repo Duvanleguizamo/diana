@@ -121,7 +121,7 @@ p{margin:0 0 1em}a{color:inherit}
 <section class="band" id="inicio"><div class="wrap hero">
   <div>
     <h1>Tus impuestos, en orden desde tu WhatsApp.</h1>
-    <p class="lead">Diana es tu asistente tributaria. Lleva tus cuentas, te avisa fechas y topes antes de que sea tarde, y un contador de verdad revisa lo importante. Para independientes y pequeños negocios en Colombia.</p>
+    <p class="lead">Diana es tu asistente tributaria. Lleva tus cuentas, te avisa fechas y topes, y cuando llega la hora llena tu declaración por ti. Un contador la revisa y tú solo firmas. Para independientes y pequeños negocios en Colombia.</p>
     <div class="acts"><a class="btn" href="#lista">Quiero a Diana</a><a class="btn ghost" href="#como">Ver cómo funciona</a></div>
     <span class="notdian"><b>Diana no es la DIAN.</b> Es un servicio privado que te ayuda a cumplir con ella.</span>
   </div>
@@ -174,7 +174,7 @@ p{margin:0 0 1em}a{color:inherit}
     <div class="step"><h3>Le escribes a Diana</h3><p>Le mandas fotos o PDF de tus facturas, cuentas de cobro y gastos, o le preguntas lo que necesites.</p></div>
     <div class="step"><h3>Diana lleva tus cuentas</h3><p>Registra ingresos y gastos, y sabe en qué vas frente a cada tope y cada obligación.</p></div>
     <div class="step"><h3>Te avisa a tiempo</h3><p>Fechas según tu NIT, valores a pagar y cambios que te afectan, antes de que se vuelvan multa.</p></div>
-    <div class="step"><h3>Un contador revisa y tú apruebas</h3><p>Lo importante pasa por un contador. Tú apruebas y firmas; nadie presenta nada sin ti.</p></div>
+    <div class="step"><h3>Diana la llena, tú solo firmas</h3><p>Un contador revisa tu declaración y Diana la llena en el portal de la DIAN. Tú entras con tu clave, revisas y firmas en dos minutos.</p></div>
   </div>
 </div></section>
 
@@ -190,14 +190,14 @@ p{margin:0 0 1em}a{color:inherit}
   <h2>Quién hace qué</h2>
   <p class="muted">La IA hace lo repetitivo, una persona responde por lo importante y la última palabra es tuya.</p>
   <div class="wgrid">
-    <div class="wcol d"><h3>Diana</h3><ul><li>Registra facturas y cuentas de cobro</li><li>Vigila topes y fechas</li><li>Responde tus dudas citando la norma</li><li>Prepara borradores y cálculos</li></ul></div>
+    <div class="wcol d"><h3>Diana</h3><ul><li>Registra facturas y cuentas de cobro</li><li>Vigila topes y fechas</li><li>Responde tus dudas citando la norma</li><li>Prepara tus declaraciones</li><li>Las llena por ti en el portal de la DIAN</li></ul></div>
     <div class="wcol c"><h3>Tu contador</h3><ul><li>Revisa cálculos y declaraciones</li><li>Atiende los casos complejos</li><li>Te habla cuando lo pides</li></ul></div>
-    <div class="wcol t"><h3>Tú</h3><ul><li>Envías tus soportes</li><li>Apruebas antes de pagar o presentar</li><li>Firmas con tu firma electrónica</li></ul></div>
+    <div class="wcol t"><h3>Tú</h3><ul><li>Envías tus soportes</li><li>Entras al portal con tu clave, que solo tú conoces</li><li>Revisas y firmas, o autorizas a nuestro abogado</li></ul></div>
   </div>
 </div></section>
 
 <style>
-.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px;align-items:stretch}
+.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:30px;align-items:stretch}
 .plan{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;display:flex;flex-direction:column}
 .plan.star{border:2px solid var(--coral);position:relative}
 .plan.star::before{content:"El más pedido";position:absolute;top:-13px;left:24px;background:var(--coral);color:#fff;font-size:12.5px;font-weight:600;padding:4px 12px;border-radius:999px}
@@ -206,7 +206,9 @@ p{margin:0 0 1em}a{color:inherit}
 .plan li{padding:7px 0 7px 26px;position:relative;border-top:1px solid var(--line);font-size:15.5px}
 .plan li::before{content:"";position:absolute;left:2px;top:13px;width:12px;height:7px;border-left:2.5px solid var(--ok);border-bottom:2.5px solid var(--ok);transform:rotate(-45deg)}
 .price{font:600 15px Sora,sans-serif;color:var(--coral);margin-bottom:14px}
-@media(max-width:900px){.plans{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1100px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.plans{grid-template-columns:minmax(0,1fr)}}
+.plan.vip{background:var(--plum);color:var(--plum-ink);border-color:var(--plum)}.plan.vip .for{color:#c9b6df}.plan.vip li{border-top-color:rgba(255,255,255,.15)}.plan.vip li::before{border-color:#6fd3a0}.plan.vip .price{color:#ff8a5c}.plan.vip .btn.ghost{color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35)}
 </style>
 <section class="band" id="planes"><div class="wrap">
   <h2>Planes</h2>
@@ -215,9 +217,11 @@ p{margin:0 0 1em}a{color:inherit}
     <div class="plan"><h3>Básico</h3><p class="for">Para independientes con pocos movimientos.</p><div class="price">Precio de fundador</div>
       <ul><li>Registro de facturas y cuentas de cobro</li><li>Alertas de topes y fechas</li><li>Dudas resueltas por Diana</li></ul><a class="btn ghost" href="#lista" data-plan="Básico">Me interesa</a></div>
     <div class="plan star"><h3>Completo</h3><p class="for">Para freelancers y profesionales que facturan.</p><div class="price">Precio de fundador</div>
-      <ul><li>Todo lo del Básico</li><li>Cálculo de seguridad social y retenciones</li><li>Preparación de declaraciones</li><li>Revisión de un contador</li><li>Chat con una persona cuando lo necesites</li></ul><a class="btn" href="#lista" data-plan="Completo">Me interesa</a></div>
+      <ul><li>Todo lo del Básico</li><li>Cálculo de seguridad social y retenciones</li><li>Diana llena tus declaraciones; tú solo firmas</li><li>Revisión de un contador</li><li>Chat con una persona cuando lo necesites</li></ul><a class="btn" href="#lista" data-plan="Completo">Me interesa</a></div>
     <div class="plan"><h3>Negocio</h3><p class="for">Para pequeños negocios y Régimen Simple.</p><div class="price">Precio de fundador</div>
       <ul><li>Todo lo del Completo</li><li>Facturación electrónica e IVA</li><li>Contador asignado</li></ul><a class="btn ghost" href="#lista" data-plan="Negocio">Me interesa</a></div>
+    <div class="plan vip"><h3>Todo incluido</h3><p class="for">Para quien no quiere ni entrar a la DIAN.</p><div class="price">Precio de fundador</div>
+      <ul><li>Todo lo del Completo</li><li>Un abogado aliado, autorizado por ti en tu RUT, presenta tus declaraciones</li><li>Tú solo apruebas por WhatsApp</li><li>Diana te guía una vez para dar la autorización</li></ul><a class="btn ghost" href="#lista" data-plan="Todo incluido">Me interesa</a></div>
   </div>
 </div></section>
 
@@ -249,7 +253,7 @@ legend{font-weight:600;font-size:15px;margin-bottom:6px}
   <div>
     <h2>Únete a la lista de espera</h2>
     <p class="muted">Estamos abriendo Diana poco a poco. Los primeros de la lista entran antes y con precio de fundador.</p>
-    <ul><li>Te escribimos por WhatsApp cuando haya cupo</li><li>Puedes salirte cuando quieras</li><li>No te pedimos claves ni datos de la DIAN</li></ul>
+    <ul><li>Te escribimos por WhatsApp cuando haya cupo</li><li>Puedes salirte cuando quieras</li><li>Nunca te pedimos tu clave de la DIAN</li></ul>
   </div>
   <form id="f" novalidate>
     <div id="fields">
@@ -278,7 +282,7 @@ legend{font-weight:600;font-size:15px;margin-bottom:6px}
       </div></fieldset>
       <div class="two" style="margin-top:14px">
         <label>Plan que te interesa
-          <select name="plan"><option>Básico</option><option selected>Completo</option><option>Negocio</option><option>Aún no sé</option></select>
+          <select name="plan"><option>Básico</option><option selected>Completo</option><option>Negocio</option><option>Todo incluido</option><option>Aún no sé</option></select>
         </label>
         <label>¿Cuánto pagarías al mes?
           <select name="pago" required>
@@ -323,8 +327,8 @@ details p{color:var(--muted);margin:0 0 16px}
 </style>
 <section class="band faq" id="preguntas"><div class="wrap">
   <h2>Preguntas frecuentes</h2>
-  <details><summary>¿Diana es la DIAN?</summary><p>No. Diana es un servicio privado e independiente, sin relación con la DIAN ni con ninguna entidad pública. Te ayuda a cumplir tus obligaciones con ella. Nunca te pediremos tu contraseña de la DIAN por chat.</p></details>
-  <details><summary>¿Diana presenta mis declaraciones?</summary><p>Diana prepara todo y un contador lo revisa. Tú apruebas y firmas con tu firma electrónica. Nada se presenta ni se paga sin tu autorización.</p></details>
+  <details><summary>¿Diana es la DIAN?</summary><p>No. Diana es un servicio privado e independiente, sin relación con la DIAN ni con ninguna entidad pública. Te ayuda a cumplir tus obligaciones con ella. Nunca te pediremos tu contraseña de la DIAN.</p></details>
+  <details><summary>¿Diana presenta mis declaraciones?</summary><p>Diana prepara tu declaración, un contador la revisa y Diana la llena por ti en el portal de la DIAN. Tú entras con tu clave, revisas y firmas con el código que te llega; nunca vemos ni guardamos tu contraseña. Si prefieres no entrar, en el plan Todo incluido un abogado aliado, autorizado por ti en tu RUT, la presenta después de que la apruebes.</p></details>
   <details><summary>¿Reemplaza a un contador?</summary><p>No. Diana hace el trabajo repetitivo y un contador revisa lo importante. Si ya tienes contador, puede trabajar con Diana.</p></details>
   <details><summary>¿Qué pasa si Diana no sabe algo?</summary><p>Te lo dice y pasa tu caso a un contador. Prefiere decir “no sé” a inventarte una respuesta.</p></details>
   <details><summary>¿Cómo cuidan mis datos?</summary><p>Usamos tus datos solo para prestarte el servicio, conforme a la Ley 1581 de 2012 de protección de datos. Puedes pedir que los borremos cuando quieras.</p></details>
