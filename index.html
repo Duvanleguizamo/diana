@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Diana · Tu asistente tributaria</title>
-<meta name="description" content="Diana lleva tus cuentas por WhatsApp, te avisa fechas y topes de impuestos, y un contador revisa lo importante. Para independientes y pequeños negocios en Colombia.">
+<meta name="description" content="Diana es tu asistente contable y tributaria por WhatsApp: lleva tus ingresos y gastos, te avisa fechas y topes, y llena tu declaración. Un contador revisa lo importante. Para independientes y pequeños negocios en Colombia.">
 <link rel="icon" type="image/svg+xml" href="assets/diana-logo.svg">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -90,7 +90,7 @@ p{margin:0 0 1em}a{color:inherit}
 </style>
 <header class="top"><div class="wrap">
   <a class="logo" href="#inicio"><svg class="mk" aria-hidden="true"><use href="#dm"></use></svg>Diana</a>
-  <nav><a href="#como">Cómo funciona</a><a href="#planes">Planes</a><a href="#contadores">Contadores</a><a href="#preguntas">Preguntas</a><a class="btn" href="#lista">Unirme a la lista</a></nav>
+  <nav><a href="#como">Cómo funciona</a><a href="#contabilidad">Contabilidad</a><a href="#planes">Planes</a><a href="#contadores">Contadores</a><a href="#preguntas">Preguntas</a><a class="btn" href="#lista">Unirme a la lista</a></nav>
 </div></header>
 
 <style>
@@ -121,7 +121,7 @@ p{margin:0 0 1em}a{color:inherit}
 <section class="band" id="inicio"><div class="wrap hero">
   <div>
     <h1>Tus impuestos, en orden desde tu WhatsApp.</h1>
-    <p class="lead">Diana es tu asistente tributaria. Lleva tus cuentas, te avisa fechas y topes, y cuando llega la hora llena tu declaración por ti. Un contador la revisa y tú solo firmas. Para independientes y pequeños negocios en Colombia.</p>
+    <p class="lead">Diana es tu asistente contable y tributaria. Lleva tus ingresos y gastos, te avisa fechas y topes, y cuando llega la hora llena tu declaración por ti. Un contador la revisa y tú solo firmas. Para independientes y pequeños negocios en Colombia.</p>
     <div class="acts"><a class="btn" href="#lista">Quiero a Diana</a><a class="btn ghost" href="#como">Ver cómo funciona</a></div>
     <span class="notdian"><b>Diana es un agente de IA</b> que te ayuda con tu contabilidad.</span>
   </div>
@@ -179,6 +179,47 @@ p{margin:0 0 1em}a{color:inherit}
 </div></section>
 
 <style>
+.books{background:var(--soft)}
+.bgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,56px);align-items:start;margin-top:28px}
+.feats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.feat{background:var(--card);border-radius:16px;padding:18px 20px;border:1px solid var(--line)}
+.feat h3{font-size:17px;margin-bottom:6px}
+.feat p{margin:0;color:var(--muted);font-size:15px}
+.feat svg{width:28px;height:28px;color:var(--coral);margin-bottom:10px}
+.mini{background:var(--chat);border-radius:20px;padding:16px 14px;display:flex;flex-direction:column;gap:8px;border:1px solid var(--line)}
+.mini .m{opacity:1;transform:none;animation:none}
+.sum{background:var(--her);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.5}
+.sum table{width:100%;border-collapse:collapse;margin-top:6px}
+.sum td{padding:3px 0;border-top:1px solid var(--line)}
+.sum td:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:900px){.bgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.feats{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band books" id="contabilidad"><div class="wrap">
+  <h2>Tu contabilidad, en una conversación</h2>
+  <p class="muted">Diana también es tu asistente contable. Le cuentas lo que ganas y lo que gastas como le escribirías a una amiga, y ella lleva los números por ti.</p>
+  <div class="bgrid">
+    <div class="feats">
+      <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3"/></svg><h3>Registra con una foto</h3><p>Mándale la factura, el recibo o un mensaje como "gasté 85 mil en el almuerzo con un cliente". Ella lo anota.</p></div>
+      <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6"/></svg><h3>Clasifica tus gastos</h3><p>Transporte, comida, herramientas, arriendo: Diana ordena cada gasto y guarda sus soportes.</p></div>
+      <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg><h3>Te muestra cómo vas</h3><p>Cuánto ganaste, cuánto gastaste y cuánto te quedó este mes, cuando lo preguntes.</p></div>
+      <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><h3>Te recuerda quién te debe</h3><p>Lleva tus cuentas de cobro pendientes y te avisa cuando un cliente se atrasa.</p></div>
+      <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/><circle cx="12" cy="12" r="9"/></svg><h3>Aparta para impuestos</h3><p>Te sugiere cuánto guardar cada mes para que la declaración no te tome por sorpresa.</p></div>
+      <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 14h8M8 18h5"/></svg><h3>Reportes listos</h3><p>Un resumen en PDF o Excel para tu contador, para pedir un crédito o para tus propias cuentas.</p></div>
+    </div>
+    <div>
+      <div class="mini" role="img" aria-label="Conversación de ejemplo: Diana registra un gasto y muestra el resumen del mes">
+        <div class="m me">Gasté 85 mil en el almuerzo con un cliente<small>13:05</small></div>
+        <div class="m her">Anotado en Comida con clientes: $85.000. Si me mandas la factura electrónica, la guardo como soporte.<small>13:05</small></div>
+        <div class="m me">¿Cómo voy este mes?<small>18:20</small></div>
+        <div class="m her"><div class="sum">Tu resumen de noviembre:<table><tr><td>Ingresos</td><td>$6.200.000</td></tr><tr><td>Gastos</td><td>$1.450.000</td></tr><tr><td>Te quedó</td><td><b>$4.750.000</b></td></tr><tr><td>Sugerido para impuestos</td><td>$620.000</td></tr></table></div>Ojo: Andes Digital te debe la cuenta de cobro de octubre. ¿Le envío un recordatorio?<small>18:20</small></div>
+      </div>
+      <p class="example">Conversación de ejemplo. Las cifras son ilustrativas.</p>
+    </div>
+  </div>
+</div></section>
+
+<style>
 .who{background:var(--soft)}
 .wgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
 .wcol{background:var(--card);border-radius:18px;padding:22px;border-top:4px solid var(--line)}
@@ -190,7 +231,7 @@ p{margin:0 0 1em}a{color:inherit}
   <h2>Quién hace qué</h2>
   <p class="muted">La IA hace lo repetitivo, una persona responde por lo importante y la última palabra es tuya.</p>
   <div class="wgrid">
-    <div class="wcol d"><h3>Diana</h3><ul><li>Registra facturas y cuentas de cobro</li><li>Vigila topes y fechas</li><li>Responde tus dudas citando la norma</li><li>Prepara tus declaraciones</li><li>Las llena por ti en el portal de la DIAN</li></ul></div>
+    <div class="wcol d"><h3>Diana</h3><ul><li>Lleva tus ingresos y gastos</li><li>Registra facturas y cuentas de cobro</li><li>Vigila topes y fechas</li><li>Responde tus dudas citando la norma</li><li>Prepara tus declaraciones</li><li>Las llena por ti en el portal de la DIAN</li></ul></div>
     <div class="wcol c"><h3>Tu contador</h3><ul><li>Revisa cálculos y declaraciones</li><li>Atiende los casos complejos</li><li>Te habla cuando lo pides</li></ul></div>
     <div class="wcol t"><h3>Tú</h3><ul><li>Envías tus soportes</li><li>Entras al portal con tu clave, que solo tú conoces</li><li>Revisas y firmas, o autorizas a nuestro abogado</li></ul></div>
   </div>
@@ -215,9 +256,9 @@ p{margin:0 0 1em}a{color:inherit}
   <p class="muted">Precios mensuales en pesos colombianos. Empieza gratis y cambia de plan cuando lo necesites.</p>
   <div class="plans">
     <div class="plan"><h3>Básico</h3><p class="for">Para independientes con pocos movimientos.</p><div class="price">Gratis</div>
-      <ul><li>Registro de facturas y cuentas de cobro</li><li>Alertas de topes y fechas</li><li>Dudas resueltas por Diana</li></ul><a class="btn ghost" href="#lista" data-plan="Básico">Me interesa</a></div>
+      <ul><li>Registro de ingresos y gastos por WhatsApp</li><li>Resumen mensual de tus números</li><li>Alertas de topes y fechas</li><li>Dudas resueltas por Diana</li></ul><a class="btn ghost" href="#lista" data-plan="Básico">Me interesa</a></div>
     <div class="plan star"><h3>Completo</h3><p class="for">Para freelancers y profesionales que facturan.</p><div class="price">$35.000 <small>/mes</small></div>
-      <ul><li>Todo lo del Básico</li><li>Cálculo de seguridad social y retenciones</li><li>Diana llena tus declaraciones; tú solo firmas</li><li>Revisión de un contador</li><li>Chat con una persona cuando lo necesites</li></ul><a class="btn" href="#lista" data-plan="Completo">Me interesa</a></div>
+      <ul><li>Todo lo del Básico</li><li>Reportes en PDF o Excel y cuentas por cobrar</li><li>Cálculo de seguridad social y retenciones</li><li>Diana llena tus declaraciones; tú solo firmas</li><li>Revisión de un contador</li><li>Chat con una persona cuando lo necesites</li></ul><a class="btn" href="#lista" data-plan="Completo">Me interesa</a></div>
     <div class="plan"><h3>Negocio</h3><p class="for">Para pequeños negocios y Régimen Simple.</p><div class="price">$150.000 <small>/mes</small></div>
       <ul><li>Todo lo del Completo</li><li>Facturación electrónica e IVA</li><li>Contador asignado</li></ul><a class="btn ghost" href="#lista" data-plan="Negocio">Me interesa</a></div>
     <div class="plan vip"><h3>Todo incluido</h3><p class="for">Para quien no quiere ni entrar a la DIAN.</p><div class="price">$300.000 <small>/mes</small></div>
@@ -276,7 +317,7 @@ legend{font-weight:600;font-size:15px;margin-bottom:6px}
         <label><input type="checkbox" name="ayuda" value="Declarar renta">Declarar renta</label>
         <label><input type="checkbox" name="ayuda" value="Facturación electrónica">Facturación electrónica</label>
         <label><input type="checkbox" name="ayuda" value="Seguridad social">Seguridad social</label>
-        <label><input type="checkbox" name="ayuda" value="Llevar mis cuentas">Llevar mis cuentas</label>
+        <label><input type="checkbox" name="ayuda" value="Llevar ingresos y gastos">Llevar ingresos y gastos</label>
         <label><input type="checkbox" name="ayuda" value="Fechas y recordatorios">Fechas y recordatorios</label>
         <label><input type="checkbox" name="ayuda" value="Régimen Simple o IVA">Régimen Simple o IVA</label>
       </div></fieldset>
