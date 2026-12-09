@@ -205,22 +205,22 @@ p{margin:0 0 1em}a{color:inherit}
 .plan ul{list-style:none;padding:0;margin:0 0 22px;flex:1}
 .plan li{padding:7px 0 7px 26px;position:relative;border-top:1px solid var(--line);font-size:15.5px}
 .plan li::before{content:"";position:absolute;left:2px;top:13px;width:12px;height:7px;border-left:2.5px solid var(--ok);border-bottom:2.5px solid var(--ok);transform:rotate(-45deg)}
-.price{font:600 15px Sora,sans-serif;color:var(--coral);margin-bottom:14px}
+.price{font:700 30px/1.1 Sora,sans-serif;color:var(--ink);margin-bottom:16px;white-space:nowrap}.price small{font:500 15px Inter,sans-serif;color:var(--muted)}
 @media(max-width:1100px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.plans{grid-template-columns:minmax(0,1fr)}}
-.plan.vip{background:var(--plum);color:var(--plum-ink);border-color:var(--plum)}.plan.vip .for{color:#c9b6df}.plan.vip li{border-top-color:rgba(255,255,255,.15)}.plan.vip li::before{border-color:#6fd3a0}.plan.vip .price{color:#ff8a5c}.plan.vip .btn.ghost{color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35)}
+.plan.vip{background:var(--plum);color:var(--plum-ink);border-color:var(--plum)}.plan.vip .for{color:#c9b6df}.plan.vip li{border-top-color:rgba(255,255,255,.15)}.plan.vip li::before{border-color:#6fd3a0}.plan.vip .price{color:#fff}.plan.vip .price small{color:#c9b6df}.plan.vip .btn.ghost{color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35)}
 </style>
 <section class="band" id="planes"><div class="wrap">
   <h2>Planes</h2>
-  <p class="muted">Los primeros 100 de la lista tendrán precio de fundador. Cuéntanos en el formulario cuánto te parecería justo pagar.</p>
+  <p class="muted">Precios mensuales en pesos colombianos. Empieza gratis y cambia de plan cuando lo necesites.</p>
   <div class="plans">
-    <div class="plan"><h3>Básico</h3><p class="for">Para independientes con pocos movimientos.</p><div class="price">Precio de fundador</div>
+    <div class="plan"><h3>Básico</h3><p class="for">Para independientes con pocos movimientos.</p><div class="price">Gratis</div>
       <ul><li>Registro de facturas y cuentas de cobro</li><li>Alertas de topes y fechas</li><li>Dudas resueltas por Diana</li></ul><a class="btn ghost" href="#lista" data-plan="Básico">Me interesa</a></div>
-    <div class="plan star"><h3>Completo</h3><p class="for">Para freelancers y profesionales que facturan.</p><div class="price">Precio de fundador</div>
+    <div class="plan star"><h3>Completo</h3><p class="for">Para freelancers y profesionales que facturan.</p><div class="price">$35.000 <small>/mes</small></div>
       <ul><li>Todo lo del Básico</li><li>Cálculo de seguridad social y retenciones</li><li>Diana llena tus declaraciones; tú solo firmas</li><li>Revisión de un contador</li><li>Chat con una persona cuando lo necesites</li></ul><a class="btn" href="#lista" data-plan="Completo">Me interesa</a></div>
-    <div class="plan"><h3>Negocio</h3><p class="for">Para pequeños negocios y Régimen Simple.</p><div class="price">Precio de fundador</div>
+    <div class="plan"><h3>Negocio</h3><p class="for">Para pequeños negocios y Régimen Simple.</p><div class="price">$150.000 <small>/mes</small></div>
       <ul><li>Todo lo del Completo</li><li>Facturación electrónica e IVA</li><li>Contador asignado</li></ul><a class="btn ghost" href="#lista" data-plan="Negocio">Me interesa</a></div>
-    <div class="plan vip"><h3>Todo incluido</h3><p class="for">Para quien no quiere ni entrar a la DIAN.</p><div class="price">Precio de fundador</div>
+    <div class="plan vip"><h3>Todo incluido</h3><p class="for">Para quien no quiere ni entrar a la DIAN.</p><div class="price">$300.000 <small>/mes</small></div>
       <ul><li>Todo lo del Completo</li><li>Un abogado aliado, autorizado por ti en tu RUT, presenta tus declaraciones</li><li>Tú solo apruebas por WhatsApp</li><li>Diana te guía una vez para dar la autorización</li></ul><a class="btn ghost" href="#lista" data-plan="Todo incluido">Me interesa</a></div>
   </div>
 </div></section>
