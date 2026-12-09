@@ -86,11 +86,14 @@ p{margin:0 0 1em}a{color:inherit}
 .top nav a:not(.btn){text-decoration:none;color:var(--muted);padding:8px 10px;border-radius:8px}
 .top nav a:not(.btn):hover{color:var(--ink)}
 .top .btn{min-height:42px;padding:0 18px;font-size:15px}
-@media(max-width:900px){.top nav a:not(.btn){display:none}}
+@media(max-width:900px){.top nav a:not(.btn):not(.ingresar){display:none}}
+.top nav a.ingresar{font-weight:600;color:var(--ink)}
+.yacuenta{margin:12px 0 14px;font-size:14.5px;color:var(--muted)}
+.yacuenta a{color:inherit;font-weight:600}
 </style>
 <header class="top"><div class="wrap">
   <a class="logo" href="#inicio"><svg class="mk" aria-hidden="true"><use href="#dm"></use></svg>Diana</a>
-  <nav><a href="#como">Cómo funciona</a><a href="#contabilidad">Contabilidad</a><a href="#planes">Planes</a><a href="#contadores">Contadores</a><a href="#preguntas">Preguntas</a><a class="btn" href="#lista">Unirme a la lista</a></nav>
+  <nav><a href="#como">Cómo funciona</a><a href="#contabilidad">Contabilidad</a><a href="#planes">Planes</a><a href="#contadores">Contadores</a><a href="#preguntas">Preguntas</a><a class="ingresar" href="https://app.holadiana.com">Ingresar</a><a class="btn" href="https://app.holadiana.com">Probar gratis</a></nav>
 </div></header>
 
 <style>
@@ -122,7 +125,8 @@ p{margin:0 0 1em}a{color:inherit}
   <div>
     <h1>Tus impuestos, en orden desde tu WhatsApp.</h1>
     <p class="lead">Diana es tu asistente contable y tributaria. Lleva tus ingresos y gastos, te avisa fechas y topes, y cuando llega la hora llena tu declaración por ti. Un contador la revisa y tú solo firmas. Para independientes y pequeños negocios en Colombia.</p>
-    <div class="acts"><a class="btn" href="#lista">Quiero a Diana</a><a class="btn ghost" href="#como">Ver cómo funciona</a></div>
+    <div class="acts"><a class="btn" href="https://app.holadiana.com">Probar Diana gratis</a><a class="btn ghost" href="#como">Ver cómo funciona</a></div>
+    <p class="yacuenta">¿Ya tienes cuenta? <a href="https://app.holadiana.com">Ingresa aquí</a> con Google o tu correo.</p>
     <span class="notdian"><b>Diana es un agente de IA</b> que te ayuda con tu contabilidad.</span>
   </div>
   <div>
@@ -256,7 +260,7 @@ p{margin:0 0 1em}a{color:inherit}
   <p class="muted">Precios mensuales en pesos colombianos. Empieza gratis y cambia de plan cuando lo necesites.</p>
   <div class="plans">
     <div class="plan"><h3>Básico</h3><p class="for">Para independientes con pocos movimientos.</p><div class="price">Gratis</div>
-      <ul><li>Registro de ingresos y gastos por WhatsApp</li><li>Resumen mensual de tus números</li><li>Alertas de topes y fechas</li><li>Dudas resueltas por Diana</li></ul><a class="btn ghost" href="#lista" data-plan="Básico">Me interesa</a></div>
+      <ul><li>Registro de ingresos y gastos en el chat con Diana</li><li>Resumen mensual de tus números</li><li>Alertas de topes y fechas</li><li>Dudas resueltas por Diana</li></ul><a class="btn" href="https://app.holadiana.com">Empezar gratis</a></div>
     <div class="plan star"><h3>Completo</h3><p class="for">Para freelancers y profesionales que facturan.</p><div class="price">$35.000 <small>/mes</small></div>
       <ul><li>Todo lo del Básico</li><li>Reportes en PDF o Excel y cuentas por cobrar</li><li>Cálculo de seguridad social y retenciones</li><li>Diana llena tus declaraciones; tú solo firmas</li><li>Revisión de un contador</li><li>Chat con una persona cuando lo necesites</li></ul><a class="btn" href="#lista" data-plan="Completo">Me interesa</a></div>
     <div class="plan"><h3>Negocio</h3><p class="for">Para pequeños negocios y Régimen Simple.</p><div class="price">$150.000 <small>/mes</small></div>
