@@ -127,12 +127,6 @@ p{margin:0 0 1em}a{color:inherit}
 .slide:not(:first-child) .htitle{font-size:clamp(34px,4.4vw,52px)}
 @media(max-width:560px){.perfiles{gap:6px}.perfiles li{font-size:13px;padding:6px 11px}}
 .perfiles li{background:var(--soft);color:light-dark(#3a1d5c,#e3d4f3);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:500}
-.conmano .phone{position:relative;z-index:1}
-.mano{position:absolute;pointer-events:none;width:280px;height:402px;right:-150px;top:44%}
-.mano-atras{z-index:0}.mano-frente{z-index:2}
-.conmano .example{position:relative;z-index:3}
-@media(max-width:1180px){.mano{right:-120px;width:230px;height:330px}}
-@media(max-width:860px){.mano{display:none}}
 .hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
 .hero h1{font-size:clamp(38px,5.4vw,60px);letter-spacing:-.02em}
 .hero .lead{font-size:clamp(17px,1.6vw,20px);color:var(--muted);max-width:34em}
@@ -171,14 +165,7 @@ p{margin:0 0 1em}a{color:inherit}
     <div class="acts"><a class="btn wa big" href="https://wa.me/573334340110?text=Hola%20Diana" target="_blank" rel="noopener"><svg class="waico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.4-.3Z"/></svg>Escríbele a Diana por WhatsApp</a></div>
     <p class="yacuenta">Gratis y sin descargar nada. Diana es un agente de IA y su número es <b>+57&nbsp;333&nbsp;434&nbsp;0110</b>.<br>¿Prefieres el navegador? <a href="https://app.holadiana.com">Pruébala en la web</a> o <a href="https://app.holadiana.com">ingresa a tu cuenta</a>.</p>
   </div>
-  <div class="phonewrap conmano"><svg class="mano mano-atras" viewBox="0 0 320 460" aria-hidden="true"><defs>
-<linearGradient id="piel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2a782"/><stop offset=".55" stop-color="#c98a64"/><stop offset="1" stop-color="#a86a48"/></linearGradient>
-<linearGradient id="manga" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b79ad6"/><stop offset="1" stop-color="#8f6cba"/></linearGradient></defs>
-<path fill="url(#piel)" d="M60 120C110 100 160 104 196 130c34 24 52 62 66 104 18 52 34 110 58 168v58H200c-8-54-26-102-58-140-24-28-50-44-82-56z"/>
-<path fill="#000" opacity=".08" d="M120 150c30 10 60 10 90 2-24 20-60 24-90 10z"/>
-<path fill="url(#manga)" d="M192 392c44-10 88-30 128-56v124H200z"/>
-<path fill="#fff" opacity=".22" d="M192 392c44-10 88-30 128-56v12c-40 26-82 44-126 54z"/>
-</svg>
+  <div class="phonewrap">
     <img class="diana-big" src="assets/diana-v2-256.webp" alt="Diana, tu asistente contable" width="128" height="128">
     <div class="phone" role="img" aria-label="Conversación de ejemplo con Diana por WhatsApp"><div class="screen">
       <div class="ph-head"><img class="mk" src="assets/diana-v2-96.webp" alt="" width="40" height="40"><div><b>Diana</b><span>en línea</span></div></div>
@@ -190,11 +177,7 @@ p{margin:0 0 1em}a{color:inherit}
         <div class="m her">Ya está calculada con tu ingreso de noviembre y Andrea, tu contadora, la revisó. ¿Te envío el enlace para pagarla?<span class="tag">Revisado por contador</span><small>9:43</small></div>
       </div>
     </div></div>
-    <svg class="mano mano-frente" viewBox="0 0 320 460" aria-hidden="true">
-<path fill="url(#piel)" d="M196 168c-14-40-38-64-72-72-16-4-26 10-14 20 22 16 38 36 48 62 8 22 40 24 38-10z"/>
-<ellipse cx="118" cy="104" rx="12" ry="8" fill="#f3cdb4" transform="rotate(30 118 104)"/>
-<path fill="#000" opacity=".1" d="M158 178c8 22 40 24 38-10-10 14-24 20-38 10z"/>
-</svg><p class="example">Conversación de ejemplo. Las cifras son ilustrativas.</p>
+    <p class="example">Conversación de ejemplo. Las cifras son ilustrativas.</p>
   </div>
 </div></div><div class="slide" role="group" aria-roledescription="diapositiva" aria-label="2 de 5: para todo tipo de trabajo"><div class="wrap hero">
   <div><p class="para">Un agente de IA entrenado en contabilidad</p><h2 class="htitle">Del negocio que apenas arranca al independiente del día a día.</h2><p class="lead">Diana está entrenada para ayudarte con la contabilidad de todo tipo de trabajo en Colombia: cuentas de cobro, facturas, gastos, seguridad social, IVA, Régimen Simple y renta. Y si tu caso es complejo, un contador lo revisa.</p>
