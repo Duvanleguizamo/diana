@@ -44,6 +44,28 @@ p{margin:0 0 1em}a{color:inherit}
 .wa-flota{position:fixed;right:18px;bottom:18px;z-index:50;display:flex;align-items:center;gap:8px;padding:12px 18px 12px 14px;border-radius:999px;background:#25d366;color:#0b3d22;font:600 15px Inter,sans-serif;text-decoration:none;box-shadow:0 8px 24px rgb(0 0 0/.22)}
 .wa-flota:hover{filter:brightness(1.05)}.wa-flota .waico{width:24px;height:24px}
 @media (max-width:560px){.wa-flota span{display:none}.wa-flota{padding:14px}}
+/* Celular: menos scroll, nada tapando contenido */
+@media (max-width:600px){
+html .wa-flota{display:none}
+html .band{padding-top:44px;padding-bottom:44px}
+html .pgrid,html .ngrid,html .steps{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:calc(-1 * max(5vw,18px));padding:4px max(5vw,18px) 16px;scroll-padding-inline:max(5vw,18px);scrollbar-width:none;overscroll-behavior-x:contain}
+html .pgrid::-webkit-scrollbar,html .ngrid::-webkit-scrollbar,html .steps::-webkit-scrollbar{display:none}
+html .pgrid>*,html .ngrid>*,html .steps>*{flex:0 0 86%;scroll-snap-align:start}
+html .pgrid .rv,html .ngrid .rv,html .steps .rv{opacity:1;transform:none}
+html .desliza{display:flex;align-items:center;gap:6px;font-size:13.5px;margin:-4px 0 0;opacity:.75}
+html .feats{gap:8px}
+html .feat{display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:12px;padding:14px 16px}
+html .feat svg{grid-row:span 2;width:24px;height:24px;margin:2px 0 0}
+html .feat h3{font-size:16px;margin:0 0 2px}html .feat p{font-size:14.5px;line-height:1.45}
+html .pain{padding:18px}html .pain q{font-size:18px}
+html .wgrid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:calc(-1 * max(5vw,18px));padding:8px max(5vw,18px) 16px;scroll-padding-inline:max(5vw,18px);scrollbar-width:none}
+html .wgrid::-webkit-scrollbar{display:none}
+html .wgrid>*{flex:0 0 82%;scroll-snap-align:start}html .wgrid .rv{opacity:1;transform:none}
+html .pv[data-v=resumen] .p2+.p2,html .pchat{display:none}
+html .pgraf{height:120px}
+}
+@media (min-width:601px){.desliza{display:none}}
+
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 .rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
 .rv.vis{opacity:1;transform:none}
@@ -257,7 +279,7 @@ p{margin:0 0 1em}a{color:inherit}
 <section class="band pains"><div class="wrap">
   <h2>Las preguntas que llegan cada mes</h2>
   <p class="muted">Ser independiente es bueno hasta que hay que hacer cuentas con la DIAN.</p>
-  <div class="pgrid">
+  <p class="desliza" aria-hidden="true">Desliza para ver más <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></p><div class="pgrid">
     <div class="pain"><q>¿Me toca facturar electrónicamente?</q><p>Depende de tus ingresos, de si eres responsable de IVA y de a quién le vendes. Diana lo revisa contigo y te avisa si cambia.</p></div>
     <div class="pain"><q>¿Este año debo declarar renta?</q><p>Hay topes de ingresos, patrimonio, consumos y consignaciones. Diana los vigila durante el año, no en agosto.</p></div>
     <div class="pain"><q>¿Cuánto pago y cuándo?</q><p>Seguridad social, retenciones, declaraciones. Diana te recuerda cada fecha según tu NIT y te dice cuánto, con tiempo.</p></div>
@@ -284,7 +306,7 @@ p{margin:0 0 1em}a{color:inherit}
 <section class="band" id="como"><div class="wrap">
   <h2>Cómo funciona</h2>
   <p class="muted">Sin apps nuevas ni software contable. Todo pasa en el chat que ya usas.</p>
-  <div class="steps">
+  <p class="desliza" aria-hidden="true">Desliza para ver más <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></p><div class="steps">
     <div class="step"><svg class="ill" viewBox="0 0 280 150" role="img" aria-label="Chat: le envías la foto de una factura y Diana responde que la anotó">
   <rect class="i-chat" width="280" height="150" rx="14"/>
   <g transform="translate(140 14)">
@@ -384,7 +406,7 @@ p{margin:0 0 1em}a{color:inherit}
 <section class="band nuevo" id="nuevo"><div class="wrap">
   <h2>Lo nuevo de Diana</h2>
   <p class="muted">Cuatro cosas que ya puedes hacer en el chat.</p>
-  <div class="ngrid">
+  <p class="desliza" aria-hidden="true">Desliza para ver más <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></p><div class="ngrid">
     <div class="nitem">
       <div class="nchat" role="img" aria-label="Ejemplo: mandas una nota de voz y Diana anota el gasto">
         <div class="m me"><div class="audio"><span class="play"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5v9l7.5-4.5z" fill="#fff"/></svg></span><span class="ola"></span><small>0:07</small></div></div>
@@ -477,7 +499,7 @@ var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){s.classList.a
 <section class="band who"><div class="wrap">
   <h2>Quién hace qué</h2>
   <p class="muted">La IA hace lo repetitivo, una persona responde por lo importante y la última palabra es tuya.</p>
-  <div class="wgrid">
+  <p class="desliza" aria-hidden="true">Desliza para ver más <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></p><div class="wgrid">
     <div class="wcol d"><h3>Diana</h3><ul><li>Lleva tus ingresos y gastos</li><li>Registra facturas y cuentas de cobro</li><li>Vigila topes y fechas</li><li>Responde tus dudas citando la norma</li><li>Prepara tus declaraciones</li><li>Las llena por ti en el portal de la DIAN</li></ul></div>
     <div class="wcol c"><h3>Tu contador</h3><ul><li>Revisa cálculos y declaraciones</li><li>Atiende los casos complejos</li><li>Te habla cuando lo pides</li></ul></div>
     <div class="wcol t"><h3>Tú</h3><ul><li>Envías tus soportes</li><li>Entras al portal con tu clave, que solo tú conoces</li><li>Revisas y firmas, o autorizas a nuestro abogado</li></ul></div>
