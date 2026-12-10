@@ -143,11 +143,11 @@ html .pgraf{height:120px}
 .sdots button::before{content:"";display:block;margin:-17px -9px;height:44px}
 @media(max-width:1300px){.sarr{top:auto;bottom:clamp(12px,2vw,22px);transform:none;width:44px;height:44px}.sarr.prev{left:max(5vw,18px)}.sarr.next{right:max(5vw,18px)}}
 .slide{display:flex;align-items:center}.slide>.wrap{width:100%;margin:0 auto}
-@media(max-width:860px){.slides{align-items:flex-start;transition:height .4s ease}.slide{align-items:flex-start}.slide .msgs .m:nth-child(n+4){display:none}.slide .phonewrap{max-width:400px}}
+@media(max-width:860px){.slide{align-items:center}.slide .msgs{display:flex;flex-direction:column;justify-content:flex-end;height:290px;min-height:0;overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 48px);mask-image:linear-gradient(transparent,#000 48px)}.slide .phonewrap{max-width:400px}}
 @media(max-width:560px){.slide{padding-bottom:84px}.slide .lead{font-size:16.5px}}
 .perfiles{list-style:none;padding:0;margin:24px 0 0;display:flex;flex-wrap:wrap;gap:8px;max-width:36em}
 .slide:not(:first-child) .htitle{font-size:clamp(34px,4.4vw,52px)}
-@media(max-width:560px){.perfiles{gap:6px}.perfiles li{font-size:13px;padding:6px 11px}}
+@media(max-width:560px){.perfiles{gap:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1 * max(5vw,18px));padding-inline:max(5vw,18px);max-width:none}.perfiles::-webkit-scrollbar{display:none}.perfiles li{flex:none;font-size:13px;padding:6px 11px}}
 .perfiles li{background:var(--soft);color:light-dark(#3a1d5c,#e3d4f3);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:500}
 .hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
 .hero h1{font-size:clamp(38px,5.4vw,60px);letter-spacing:-.02em}
@@ -384,7 +384,7 @@ html .pgraf{height:120px}
 .ngrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:30px}
 .nitem h3{font-size:18px;margin:16px 0 6px}
 .nitem p{margin:0;color:#d9c9ea;font-size:15px}
-.nchat{background:var(--chat);color:var(--ink);border-radius:20px;padding:14px 12px;display:flex;flex-direction:column;gap:7px;min-height:250px}
+.nchat{background:var(--chat);color:var(--ink);border-radius:20px;padding:14px 12px;display:flex;flex-direction:column;gap:7px;min-height:250px;height:370px;overflow:hidden}
 .nchat .m{max-width:90%;font-size:14px;opacity:1;transform:none;animation:none}
 .nuevo.pre .nchat .m{opacity:0}
 .nuevo.play .nchat .m{opacity:0;transform:translateY(6px);animation:in .45s ease forwards}
@@ -401,7 +401,7 @@ html .pgraf{height:120px}
 .resimg i b{flex:1;background:var(--ok);border-radius:3px 3px 0 0}.resimg i b:nth-child(even){background:var(--coral)}
 .who-tag{display:block;font-size:12px;font-weight:600;color:light-dark(#3a1d5c,#c9a8f0);margin-bottom:2px}
 @media(max-width:1060px){.ngrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.ngrid{grid-template-columns:minmax(0,1fr)}.nchat{min-height:0}}
+@media(max-width:600px){.ngrid{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band nuevo" id="nuevo"><div class="wrap">
   <h2>Lo nuevo de Diana</h2>
@@ -804,7 +804,7 @@ bs.forEach(function(b,i){b.addEventListener('click',function(){go(b)});b.addEven
 (function(){var box=document.querySelector('.slides');if(!box)return;var sl=[].slice.call(box.children),ds=[].slice.call(document.querySelectorAll('.sdots button')),cur=0,t=null;
 function show(i){i=(i+sl.length)%sl.length;box.scrollTo({left:sl[i].offsetLeft,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
 function mark(){var i=Math.round(box.scrollLeft/box.clientWidth);if(i===cur&&ds[i].getAttribute('aria-current'))return;cur=i;ds.forEach(function(d,j){d.setAttribute('aria-current',j===i?'true':'false')});fit()}
-function fit(){box.style.height=innerWidth<=860?sl[cur].offsetHeight+'px':''}addEventListener('resize',fit);
+function fit(){}addEventListener('resize',fit);
 var raf;box.addEventListener('scroll',function(){cancelAnimationFrame(raf);raf=requestAnimationFrame(mark)});mark();
 document.querySelector('.sarr.prev').addEventListener('click',function(){stop();show(cur-1)});
 document.querySelector('.sarr.next').addEventListener('click',function(){stop();show(cur+1)});
