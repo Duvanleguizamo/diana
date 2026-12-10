@@ -54,22 +54,54 @@ p{margin:0 0 1em}a{color:inherit}
 
 
 <style>
-.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(5vw,18px)}
+.top{position:sticky;top:0;z-index:20;background:var(--plum);color:#f6f1fb;border-bottom:1px solid rgb(255 255 255/.08)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px max(5vw,18px)}
 .logo{display:flex;align-items:center;gap:10px;font:700 22px Sora,sans-serif;text-decoration:none}
 .logo .mk{width:40px;height:40px;flex:none;border-radius:50%}
-.top nav{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-.top nav a:not(.btn){text-decoration:none;color:var(--muted);padding:8px 10px;border-radius:8px}
-.top nav a:not(.btn):hover{color:var(--ink)}
+.top nav{display:flex;gap:4px;align-items:center}
+.links{display:flex;gap:2px;align-items:center;margin-right:10px}
+.links>a,.dd>summary{color:#d9c9ea;text-decoration:none;padding:8px 12px;border-radius:8px;font-weight:500;font-size:15.5px;cursor:pointer}
+.links>a:hover,.dd>summary:hover,.dd[open]>summary{color:#fff;background:rgb(255 255 255/.08)}
+.dd{position:relative}
+.dd>summary{list-style:none;display:flex;align-items:center;gap:6px}.dd>summary::-webkit-details-marker,.hm>summary::-webkit-details-marker{display:none}
+.dd>summary::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.dd[open]>summary::after{transform:translateY(1px) rotate(-135deg)}
+.ddp{position:absolute;top:calc(100% + 10px);left:-12px;width:340px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:8px;box-shadow:0 24px 48px -20px rgb(20 8 36/.55);display:grid}
+.ddp a{display:grid;gap:2px;padding:10px 12px;border-radius:10px;text-decoration:none}
+.ddp a:hover,.ddp a:focus-visible{background:var(--soft)}
+.ddp b{font:600 15px Sora,sans-serif}.ddp span{font-size:13.5px;color:var(--muted);line-height:1.4}
+.top a.ingresar{color:#fff;font-weight:600;text-decoration:none;padding:8px 12px}
 .top .btn{min-height:42px;padding:0 18px;font-size:15px}
-@media(max-width:900px){.top nav a:not(.btn):not(.ingresar){display:none}}
-.top nav a.ingresar{font-weight:600;color:var(--ink)}
+.hm{display:none}
+.hm>summary{list-style:none;display:grid;place-items:center;width:44px;height:44px;border-radius:10px;cursor:pointer;color:#fff}
+.hm[open]>summary{background:rgb(255 255 255/.1)}
+.hmp{position:fixed;left:0;right:0;top:64px;background:var(--card);color:var(--ink);border-bottom:1px solid var(--line);padding:8px max(5vw,18px) 18px;display:grid;box-shadow:0 24px 40px -24px rgb(20 8 36/.6)}
+.hmp a{padding:13px 4px;border-bottom:1px solid var(--line);text-decoration:none;font-weight:500}
+.hmp a:last-child{border:0;font-weight:600}
+@media(max-width:980px){.links,.top a.ingresar{display:none}.hm{display:block}}
+@media(max-width:400px){.top .btn{padding:0 14px}}
+.top details{background:none;border:0;padding:0;margin:0;border-radius:0}
+.top summary{font:500 15.5px Inter,sans-serif;justify-content:flex-start}
+.top .dd>summary{padding:8px 12px;gap:8px}
+.top .dd>summary::after,.top .dd[open]>summary::after{content:"";color:inherit;font-size:0;line-height:0}
+.top .hm>summary{padding:0}.top .hm>summary::after{content:none}
 .yacuenta{margin:12px 0 14px;font-size:14.5px;color:var(--muted)}
 .yacuenta a{color:inherit;font-weight:600}
 </style>
 <header class="top"><div class="wrap">
   <a class="logo" href="#inicio"><img class="mk" src="assets/diana-v2-96.webp" alt="" width="40" height="40">Diana</a>
-  <nav><a href="#como">Cómo funciona</a><a href="#nuevo">Lo nuevo</a><a href="#contabilidad">Contabilidad</a><a href="#planes">Planes</a><a href="#contadores">Contadores</a><a href="#preguntas">Preguntas</a><a class="ingresar" href="https://app.holadiana.com">Ingresar</a><a class="btn wa" href="https://wa.me/573334340110?text=Hola%20Diana" target="_blank" rel="noopener"><svg class="waico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.4-.3Z"/></svg>Escríbele</a></nav>
+  <nav><div class="links">
+    <details class="dd"><summary>Funciones</summary><div class="ddp">
+      <a href="#como"><b>Cómo funciona</b><span>De la foto de tu factura a tu declaración firmada</span></a>
+      <a href="#nuevo"><b>Lo nuevo</b><span>Notas de voz, calendario DIAN y pregunta al contador</span></a>
+      <a href="#contabilidad"><b>Contabilidad</b><span>Ingresos, gastos y reportes desde el chat</span></a>
+      <a href="#panel"><b>Tu panel</b><span>Todos tus números juntos en el navegador</span></a>
+    </div></details>
+    <a href="#planes">Planes</a><a href="#contadores">Para contadores</a><a href="#preguntas">Preguntas</a>
+  </div><a class="ingresar" href="https://app.holadiana.com">Ingresar</a><a class="btn wa" href="https://wa.me/573334340110?text=Hola%20Diana" target="_blank" rel="noopener"><svg class="waico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.4-.3Z"/></svg>Escríbele</a>
+  <details class="hm"><summary aria-label="Abrir menú"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><div class="hmp">
+    <a href="#como">Cómo funciona</a><a href="#nuevo">Lo nuevo</a><a href="#contabilidad">Contabilidad</a><a href="#panel">Tu panel</a><a href="#planes">Planes</a><a href="#contadores">Para contadores</a><a href="#preguntas">Preguntas</a><a href="https://app.holadiana.com">Ingresar a mi cuenta</a>
+  </div></details></nav>
 </div></header>
 
 <style>
@@ -615,6 +647,12 @@ details p{color:var(--muted);margin:0 0 16px}
     var sib=el.parentElement?[].slice.call(el.parentElement.children).filter(function(c){return c.matches(sel)}):[];
     var i=sib.indexOf(el);el.classList.add('rv');if(i>0)el.classList.add('d'+Math.min(i,4));o.observe(el);
   });
+})();
+</script>
+<script>
+(function(){var ds=[].slice.call(document.querySelectorAll('.top details'));
+document.addEventListener('click',function(e){ds.forEach(function(d){if(!d.contains(e.target)||e.target.closest('a'))d.open=false})});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')ds.forEach(function(d){if(d.open){d.open=false;d.querySelector('summary').focus()}})});
 })();
 </script>
 <script src="config.js"></script>
