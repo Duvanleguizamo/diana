@@ -772,6 +772,7 @@ details p{color:var(--muted);margin:0 0 16px}
 .redes a:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
 .redes svg{width:20px;height:20px}.redes b{font-weight:600}
 .redes em{font-style:normal;font-size:14px;color:var(--muted)}
+#privacidad{display:grid;gap:8px;max-width:72em}#privacidad h3{margin:6px 0 0;font-size:16px}#privacidad a{color:var(--ink)}
 #privacidad h3{font-size:16px;margin:6px 0}
 </style>
 <footer class="foot"><div class="wrap">
@@ -783,7 +784,11 @@ details p{color:var(--muted);margin:0 0 16px}
     <em>@holadianacol</em></nav>
   <p>Diana es un servicio privado sin relación con la Dirección de Impuestos y Aduanas Nacionales (DIAN) ni con otras entidades públicas. La información de esta página es general y no reemplaza la asesoría de un contador.</p>
   <div id="privacidad"><h3>Aviso de privacidad</h3>
-  <p>El responsable del tratamiento de tus datos es <span id="resp">[nombre del responsable]</span>, contacto <span id="respmail">[correo de contacto]</span>. Usamos tu nombre, WhatsApp, correo y respuestas solo para contactarte sobre Diana y entender qué necesitas. Puedes conocer, actualizar, rectificar o pedir que eliminemos tus datos escribiendo a ese contacto.</p></div>
+  <p>Diana (holadiana.com) es la responsable del tratamiento de tus datos personales, según la Ley 1581 de 2012. Usamos lo que nos compartes por WhatsApp o en la app (tu número, tu correo, tu perfil fiscal, tus ingresos, gastos y soportes, y tus chats con Diana) solo para llevar tu contabilidad, responderte y avisarte tus fechas. No vendemos tus datos ni los usamos para publicidad, y nunca te pedimos claves bancarias, claves de la DIAN ni números de tarjeta.</p>
+  <p>Para funcionar usamos proveedores, algunos fuera de Colombia: Meta (WhatsApp), Anthropic (la IA que procesa tus mensajes y fotos), Supabase (base de datos) y Vercel (alojamiento). Si le haces una consulta a un contador, él ve tu información y debe guardarla en reserva.</p>
+  <p>Puedes conocer, actualizar, rectificar o borrar tus datos y revocar tu autorización cuando quieras: en app.holadiana.com, en Perfil, con “Borrar todos mis datos”, o escribiendo a <a href="mailto:holadianacol@gmail.com">holadianacol@gmail.com</a>. Respondemos consultas en máximo 10 días hábiles y reclamos en máximo 15. Si no quedas conforme, puedes acudir a la Superintendencia de Industria y Comercio.</p>
+  <p><a href="https://app.holadiana.com/privacidad">Política de privacidad completa</a> · <a href="https://app.holadiana.com/terminos">Términos y condiciones</a></p>
+</div>
   <p>© <span id="y"></span> Diana</p>
 </div></footer>
 
@@ -834,8 +839,6 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){t=setInterval(functi
   const cfg = Object.assign({FORM_ENDPOINT:'', WHATSAPP:'', RESPONSABLE:'', CONTACTO:''}, window.DIANA_CONFIG || {});
   const $ = (s) => document.querySelector(s);
   $('#y').textContent = new Date().getFullYear();
-  if (cfg.RESPONSABLE) $('#resp').textContent = cfg.RESPONSABLE;
-  if (cfg.CONTACTO) $('#respmail').textContent = cfg.CONTACTO;
 }
 </script>
 </body>
