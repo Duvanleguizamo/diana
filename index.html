@@ -174,6 +174,9 @@ footer.pie{padding:44px max(5vw,20px)}
 .viva .ella.lista{color:#1f1230;clip-path:inset(-2px -2px -2px -2px round 3px 12px 12px 12px);transition:clip-path .35s cubic-bezier(.2,.7,.2,1),color .3s .08s}
 .viva .ella.lista>*{color:inherit;opacity:1;transition:opacity .3s .1s}.viva .ella.lista small{color:#5f5270}.viva .ella.lista::after{display:none}
 @keyframes puntos{50%{opacity:.35;transform:translateY(-2px)}}
+/* El número final ocupa su sitio desde el principio y la cuenta va encima: así el texto no cambia de renglón ni mueve la página */
+.sube{font-variant-numeric:tabular-nums}.sube[data-v]{position:relative;color:transparent!important}
+.sube[data-v]::before{content:attr(data-v);position:absolute;left:0;top:0;line-height:normal;white-space:nowrap;color:transparent}.lista .sube[data-v]::before{color:#1f1230}
 .viva .tope i,.viva .mes i{transform:scaleX(0);transform-origin:left}.viva .tope i{transform:scaleX(.91)}
 .viva .lista .tope i,.viva .lista .mes i{transform:none;transition:transform 1.1s cubic-bezier(.2,.7,.2,1) .25s}
 .viva .voz.ya .onda i{animation:onda .6s ease-in-out 3 alternate}.viva .onda i:nth-child(3n){animation-delay:.12s!important}.viva .onda i:nth-child(3n+1){animation-delay:.24s!important}
@@ -441,9 +444,9 @@ var parado=false,espera=null;
 function aLaVista(){var r=chat.getBoundingClientRect();return r.bottom>=0&&r.top<=innerHeight}
 function seguir(){if(!parado&&aLaVista()&&!document.hidden&&espera){var f=espera;espera=null;f()}}
 function pausa(ms){return new Promise(function(ok){setTimeout(function(){espera=ok;seguir()},ms)})}
-function contar(el){var a=+el.dataset.de,b=+el.dataset.a,t0=performance.now();(function paso(t){var k=Math.max(0,Math.min(1,(t-t0-250)/1000));k=1-Math.pow(1-k,3);el.textContent=Math.round(a+(b-a)*k).toLocaleString('es-CO');if(k<1)requestAnimationFrame(paso)})(t0)}
+function contar(el){var a=+el.dataset.de,b=+el.dataset.a,t0=performance.now();(function paso(t){var k=Math.max(0,Math.min(1,(t-t0-250)/1000));k=1-Math.pow(1-k,3);if(k<1){el.dataset.v=Math.round(a+(b-a)*k).toLocaleString('es-CO');requestAnimationFrame(paso)}else delete el.dataset.v})(t0)}
 // Cada ejemplo arranca con el primer mensaje y su respuesta, para que el chat nunca se vea vacío
-function preparar(s){var fin=q('.m',s).indexOf(s.querySelector('.ella'));q('.m',s).forEach(function(m,k){m.classList.toggle('ya',k<=fin);m.classList.toggle('lista',k===fin)});q('.sube',s).forEach(function(n){n.textContent=(+n.dataset.de).toLocaleString('es-CO')})}
+function preparar(s){var fin=q('.m',s).indexOf(s.querySelector('.ella'));q('.m',s).forEach(function(m,k){m.classList.toggle('ya',k<=fin);m.classList.toggle('lista',k===fin)});q('.sube',s).forEach(function(n){n.dataset.v=(+n.dataset.de).toLocaleString('es-CO')})}
 async function conversar(){
   for(var i=0;;i=(i+1)%esc.length){
     esc.forEach(function(s,j){s.classList.toggle('on',j===i)});preparar(esc[i]);msgs.classList.remove('cambia');
