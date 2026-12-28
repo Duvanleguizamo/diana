@@ -89,7 +89,8 @@ figure{margin:0}.hero figure{justify-self:end;width:100%;max-width:410px}
 @media(max-width:900px){.fia ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 .pasos{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
-.pasos li{border-top:2px solid var(--fuerte);padding-top:20px}
+.esce{display:block;width:100%;height:auto;border-radius:16px;margin-bottom:22px}
+.ej{margin-top:26px}.ej .pausa{color:var(--ink)}
 .pasos h3{font-size:21px;margin-bottom:8px}.pasos p{color:var(--muted)}
 .pasos q{display:inline-block;quotes:none;margin-top:16px;padding:9px 13px;border-radius:12px 3px 12px 12px;background:light-dark(#d9fdd3,#1f4a2a);font-size:15px;line-height:1.4}
 
@@ -179,8 +180,29 @@ footer.pie{padding:44px max(5vw,20px)}
 .msgs{transition:opacity .3s}.msgs.cambia{opacity:0}
 .anim .rv{opacity:0;transform:translateY(26px)}
 .anim .rv.ve{opacity:1;transform:none;transition:opacity .6s,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--n,0)*90ms)}
-.pasos li{position:relative}.anim .pasos li{border-color:transparent}.anim .pasos li::before{content:"";position:absolute;left:0;right:0;top:-2px;height:2px;background:var(--fuerte);transform:scaleX(0);transform-origin:left}
-.anim .pasos .ve::before{transform:none;transition:transform .8s ease calc(var(--n)*220ms + .15s)}
+/* Los tres pasos cuentan una historia: se turnan mientras se ven. Fuera de su turno quedan completos. */
+.pasos li{position:relative}.esce g,.esce .a-luz{transform-box:fill-box;transform-origin:center}
+.a-marco,.a-luz{opacity:0}
+.act .a-rec{animation:cae .6s cubic-bezier(.2,.9,.3,1.2) backwards}
+.act .a-marco{animation:marco 1.5s ease .6s}.act .a-luz{animation:luz 1.1s ease-in-out .8s}
+.act .a-foto{animation:vuela .6s cubic-bezier(.2,.8,.2,1) 2s backwards}.act .a-voz{animation:brota .4s cubic-bezier(.2,.9,.3,1.3) 2.8s backwards}
+.act .a-onda{transform-box:fill-box;transform-origin:center;animation:suena .3s ease-in-out 3.2s 4 alternate}
+.act .a-diana{animation:brota .5s cubic-bezier(.2,.9,.3,1.4) backwards}
+.act .a-fila{animation:fila .55s cubic-bezier(.2,.8,.2,1) calc(.5s + var(--k)*.5s) backwards}.act .a-total{animation:brota .45s cubic-bezier(.2,.9,.3,1.3) 2.2s backwards}
+.act .a-circ{stroke-dasharray:1;animation:traza .8s ease .5s backwards}
+.act .a-camp{transform-origin:50% 0;animation:campana .9s ease-in-out 1.4s}.act .a-bola{animation:brota .4s cubic-bezier(.2,.9,.3,1.5) 1.6s backwards}
+.act .a-aviso{animation:aviso .6s cubic-bezier(.2,.9,.3,1.15) 2.1s backwards}
+@keyframes cae{from{opacity:0;transform:translateY(-70px) rotate(-14deg)}}
+@keyframes marco{0%{opacity:0;transform:scale(1.18)}20%,85%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes luz{0%{opacity:0;transform:none}15%{opacity:1}85%{opacity:1}100%{opacity:0;transform:translateY(182px)}}
+@keyframes vuela{from{opacity:0;transform:translate(-180px,20px) scale(1.7) rotate(-8deg)}}
+@keyframes brota{from{opacity:0;transform:scale(.5)}}
+@keyframes suena{to{transform:scaleY(.45)}}
+@keyframes fila{from{opacity:0;transform:translateX(-46px)}}
+@keyframes traza{from{stroke-dashoffset:1;opacity:0}}
+@keyframes campana{20%{transform:rotate(16deg)}40%{transform:rotate(-13deg)}60%{transform:rotate(9deg)}80%{transform:rotate(-5deg)}}
+@keyframes aviso{from{opacity:0;transform:translateY(60px)}}
+.pasos.quieta *{animation-play-state:paused!important}
 .anim .pasos q{opacity:0;transform:scale(.8);transform-origin:right top}.anim .pasos .ve q{opacity:1;transform:none;transition:opacity .25s,transform .4s cubic-bezier(.2,.9,.3,1.35);transition-delay:calc(var(--n)*220ms + .5s)}
 .anim .feats path{stroke-dasharray:1;stroke-dashoffset:1}.anim .feats .ve path{stroke-dashoffset:0;transition:stroke-dashoffset 1.1s ease calc(var(--n)*90ms + .2s)}
 .anim .pant .esc{opacity:0;transform:perspective(1400px) rotateX(14deg) translateY(50px) scale(.95);transform-origin:center bottom}.anim .pant .cel{opacity:0;transform:translateY(90px)}
@@ -249,10 +271,47 @@ footer.pie{padding:44px max(5vw,20px)}
   <h2>Cómo funciona</h2>
   <p class="intro">Todo pasa en el chat que ya usas. No hay que aprender contabilidad ni otra aplicación.</p>
   <ol class="pasos">
-    <li><h3>Le cuentas</h3><p>Escríbele, mándale un audio o la foto de una factura.</p><q>Gasté 85 mil en el almuerzo con un cliente</q></li>
-    <li><h3>Diana lo ordena</h3><p>Lo anota en su categoría y lleva la cuenta de tu mes y de tu año.</p><q>¿Cómo voy este mes?</q></li>
-    <li><h3>Te avisa a tiempo</h3><p>Sabes cuánto te falta para un tope y cuándo se vence cada fecha.</p><q>¿Me toca declarar renta?</q></li>
+    <li><svg class="esce" viewBox="0 0 360 264" role="img" aria-label="La factura de un almuerzo se convierte en una foto dentro del chat con Diana, seguida de una nota de voz" font-family="Inter,sans-serif">
+      <path fill="#d8c5ee" d="M0 0h360v264H0z"/><circle cx="70" cy="250" r="150" fill="#cbb3e6"/>
+      <g transform="translate(40 40) rotate(-5 62 86)"><g class="a-rec"><path fill="#fff" d="M0 0H124V172l-10.3-8-10.4 8-10.3-8-10.3 8-10.4-8-10.3 8-10.3-8-10.4 8-10.3-8-10.3 8L10.3 164 0 172z"/>
+      <text x="62" y="28" text-anchor="middle" font-weight="700" font-size="14" fill="#1f1230">Restaurante</text>
+      <path d="M16 44H108M16 116H108" stroke="#cfc3db" stroke-width="1.5" stroke-dasharray="4 4"/>
+      <path d="M16 62H66M88 62H108M16 80H58M88 80H108M16 98H72M88 98H108" stroke="#b9a8cb" stroke-width="5" stroke-linecap="round"/>
+      <text x="16" y="142" font-weight="600" font-size="13" fill="#1f1230">Total</text><text x="108" y="142" text-anchor="end" font-weight="700" font-size="14" fill="#1f1230">$85.000</text></g></g>
+      <g class="a-marco" fill="none" stroke="#e8562a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M28 56V30h26M154 30h26v26M180 206v26h-26M54 232H28v-26"/></g>
+      <path class="a-luz" d="M34 40H174" stroke="#e8562a" stroke-width="3" stroke-linecap="round"/>
+      <path fill="#a98bcb" d="M226 40h120v224H226z" opacity=".5" transform="translate(-9 12)"/>
+      <rect x="214" y="28" width="126" height="260" rx="22" fill="#150824"/><rect x="221" y="35" width="112" height="250" rx="16" fill="#efe7dd"/>
+      <path fill="#fff" d="M221 51a16 16 0 0 1 16-16h80a16 16 0 0 1 16 16v21H221z"/><image href="assets/diana-v2-96.webp" x="229" y="42" width="24" height="24"/><text x="259" y="59" font-weight="700" font-size="13" fill="#1f1230">Diana</text>
+      <g class="a-foto"><rect x="252" y="82" width="74" height="92" rx="9" fill="#d9fdd3"/><rect x="257" y="87" width="64" height="66" rx="5" fill="#cbb3e6"/><svg x="270" y="91" width="38" height="60" viewBox="0 0 124 180"><path fill="#fff" d="M0 0H124V172l-10.3-8-10.4 8-10.3-8-10.3 8-10.4-8-10.3 8-10.3-8-10.4 8-10.3-8-10.3 8L10.3 164 0 172z"/>
+      <text x="62" y="28" text-anchor="middle" font-weight="700" font-size="14" fill="#1f1230">Restaurante</text>
+      <path d="M16 44H108M16 116H108" stroke="#cfc3db" stroke-width="1.5" stroke-dasharray="4 4"/>
+      <path d="M16 62H66M88 62H108M16 80H58M88 80H108M16 98H72M88 98H108" stroke="#b9a8cb" stroke-width="5" stroke-linecap="round"/>
+      <text x="16" y="142" font-weight="600" font-size="13" fill="#1f1230">Total</text><text x="108" y="142" text-anchor="end" font-weight="700" font-size="14" fill="#1f1230">$85.000</text></svg><path d="M302 164l4 4 8-9M309 167l1 1 8-9" fill="none" stroke="#2f8fd0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+      <g class="a-voz"><rect x="238" y="182" width="88" height="34" rx="9" fill="#d9fdd3"/><path fill="#1f7a4f" d="M246 191v16l12-8z"/><path class="a-onda" d="M266 195v8M272 190v18M278 194v10M284 188v22M290 193v12M296 190v18M302 195v8M308 192v14M314 196v6" stroke="#5f8a5a" stroke-width="3" stroke-linecap="round"/></g>
+    </svg><h3>Le cuentas</h3><p>Escríbele, mándale un audio o la foto de una factura.</p><q>Gasté 85 mil en el almuerzo con un cliente</q></li>
+    <li><svg class="esce" viewBox="0 0 360 264" role="img" aria-label="Diana ordena los gastos del mes por categoría y muestra el total" font-family="Inter,sans-serif">
+      <path fill="#4a2a72" d="M0 0h360v264H0z"/><circle cx="318" cy="24" r="120" fill="#5a3688"/>
+      <path fill="#2a1442" d="M44 60h284v190H44z" opacity=".35"/>
+      <rect x="36" y="48" width="284" height="194" rx="16" fill="#fff"/>
+      <text x="112" y="82" font-weight="700" font-size="17" fill="#1f1230">Tus gastos del mes</text>
+      <g class="a-fila" style="--k:0"><path d="M54 100H302" stroke="#ebe4f1"/><circle cx="64" cy="118" r="8" fill="#e8562a"/><text x="82" y="123" font-size="14.5" fill="#1f1230">Comida con clientes</text><text x="302" y="123" text-anchor="end" font-weight="600" font-size="14.5" fill="#1f1230">$85.000</text></g><g class="a-fila" style="--k:1"><path d="M54 134H302" stroke="#ebe4f1"/><circle cx="64" cy="152" r="8" fill="#7a4fc0"/><text x="82" y="157" font-size="14.5" fill="#1f1230">Transporte</text><text x="302" y="157" text-anchor="end" font-weight="600" font-size="14.5" fill="#1f1230">$28.000</text></g><g class="a-fila" style="--k:2"><path d="M54 168H302" stroke="#ebe4f1"/><circle cx="64" cy="186" r="8" fill="#1f7a4f"/><text x="82" y="191" font-size="14.5" fill="#1f1230">Internet</text><text x="302" y="191" text-anchor="end" font-weight="600" font-size="14.5" fill="#1f1230">$120.000</text></g>
+      <g class="a-total"><rect x="50" y="203" width="256" height="29" rx="8" fill="#f1ebf7"/><text x="62" y="222.500" font-weight="600" font-size="14" fill="#1f1230">Total</text><text x="296" y="222.500" text-anchor="end" font-weight="700" font-size="15" fill="#3a1d5c">$233.000</text></g>
+      <g class="a-diana"><circle cx="70" cy="50" r="35" fill="#4a2a72"/><image href="assets/diana-v2-256.webp" x="39" y="19" width="62" height="62"/></g>
+    </svg><h3>Diana lo ordena</h3><p>Lo anota en su categoría y lleva la cuenta de tu mes y de tu año.</p><q>¿Cómo voy este mes?</q></li>
+    <li><svg class="esce" viewBox="0 0 360 264" role="img" aria-label="Un calendario con una fecha marcada y un aviso de Diana: tu renta vence en 5 días" font-family="Inter,sans-serif">
+      <path fill="#ffd3bf" d="M0 0h360v264H0z"/><circle cx="330" cy="250" r="140" fill="#ffc0a5"/>
+      <path fill="#b5532f" d="M42 42h206v196H42z" opacity=".22"/>
+      <rect x="34" y="32" width="210" height="194" rx="16" fill="#fff"/><path fill="#c9431a" d="M34 48a16 16 0 0 1 16-16h178a16 16 0 0 1 16 16v28H34z"/>
+      <path d="M78 24v18M200 24v18" stroke="#7a2508" stroke-width="7" stroke-linecap="round"/><text x="139" y="63" text-anchor="middle" font-weight="700" font-size="16" fill="#fff">Septiembre</text>
+      <text x="112" y="112" text-anchor="middle" font-size="13" fill="#5b4e6b" font-weight="400">1</text><text x="139" y="112" text-anchor="middle" font-size="13" fill="#5b4e6b" font-weight="400">2</text><text x="166" y="112" text-anchor="middle" font-size="13" fill="#5b4e6b" font-weight="400">3</text><text x="193" y="112" text-anchor="middle" font-size="13" fill="#5b4e6b" font-weight="400">4</text><text x="220" y="112" text-anchor="middle" font-size="13" fill="#5b4e6b" font-weight="400">5</text><text x="58" y="136" text-anchor="middle" font-size="13" fill="#5b4e6b" font-weight="400">6</text><text x="85" y="136" text-anchor="middle" font-size="13" fill="#5b4e6b" font-weight="400">7</text><text x="112" y="136" text-anchor="middle" font-size="13" fill="#5b4e6b" font-weight="400">8</text><text x="139" y="136" text-anchor="middle" font-size="13" fill="#5b4e6b" font-weight="400">9</text><text x="166" y="136" text-anchor="middle" font-size="13" fill="#5b4e6b" font-weight="400">10</text><text x="193" y="136" text-anchor="middle" font-size="13" fill="#5b4e6b" font-weight="400">11</text><text x="220" y="136" text-anchor="middle" font-size="13" fill="#5b4e6b" font-weight="400">12</text><text x="58" y="160" text-anchor="middle" font-size="13" fill="#5b4e6b" font-weight="400">13</text><text x="85" y="160" text-anchor="middle" font-size="13" fill="#c9431a" font-weight="700">14</text><text x="112" y="160" text-anchor="middle" font-size="13" fill="#5b4e6b" font-weight="400">15</text><text x="139" y="160" text-anchor="middle" font-size="13" fill="#5b4e6b" font-weight="400">16</text><text x="166" y="160" text-anchor="middle" font-size="13" fill="#5b4e6b" font-weight="400">17</text><text x="193" y="160" text-anchor="middle" font-size="13" fill="#5b4e6b" font-weight="400">18</text><text x="220" y="160" text-anchor="middle" font-size="13" fill="#5b4e6b" font-weight="400">19</text><text x="58" y="184" text-anchor="middle" font-size="13" fill="#5b4e6b" font-weight="400">20</text><text x="85" y="184" text-anchor="middle" font-size="13" fill="#5b4e6b" font-weight="400">21</text><text x="112" y="184" text-anchor="middle" font-size="13" fill="#5b4e6b" font-weight="400">22</text><text x="139" y="184" text-anchor="middle" font-size="13" fill="#5b4e6b" font-weight="400">23</text><text x="166" y="184" text-anchor="middle" font-size="13" fill="#5b4e6b" font-weight="400">24</text><text x="193" y="184" text-anchor="middle" font-size="13" fill="#5b4e6b" font-weight="400">25</text><text x="220" y="184" text-anchor="middle" font-size="13" fill="#5b4e6b" font-weight="400">26</text><text x="58" y="208" text-anchor="middle" font-size="13" fill="#5b4e6b" font-weight="400">27</text><text x="85" y="208" text-anchor="middle" font-size="13" fill="#5b4e6b" font-weight="400">28</text><text x="112" y="208" text-anchor="middle" font-size="13" fill="#5b4e6b" font-weight="400">29</text><text x="139" y="208" text-anchor="middle" font-size="13" fill="#5b4e6b" font-weight="400">30</text>
+      <ellipse class="a-circ" cx="85" cy="155.500" rx="14.500" ry="12.500" pathLength="1" fill="none" stroke="#c9431a" stroke-width="3" transform="rotate(-8 85 155.500)"/>
+      <g class="a-camp"><path fill="#3a1d5c" d="M298 50c-21 0-31 15-31 34 0 25-11 32-11 39h84c0-7-11-14-11-39 0-19-10-34-31-34z"/><path fill="#5a3688" d="M298 50c-21 0-31 15-31 34 0 25-11 32-11 39h20c8-12 5-52 22-73z"/><circle cx="298" cy="47" r="6" fill="#3a1d5c"/><path fill="#2a1442" d="M286 128h24a12 12 0 0 1-24 0z"/></g>
+      <g class="a-bola"><circle cx="326" cy="58" r="14" fill="#c9431a" stroke="#ffd3bf" stroke-width="3"/><text x="326" y="63" text-anchor="middle" font-weight="700" font-size="14" fill="#fff">1</text></g>
+      <g class="a-aviso"><rect x="110" y="186" width="238" height="62" rx="15" fill="#7a2508" opacity=".2" transform="translate(3 6)"/><rect x="110" y="186" width="238" height="62" rx="15" fill="#fff"/><image href="assets/diana-v2-96.webp" x="121" y="197" width="40" height="40"/><text x="172" y="213" font-weight="700" font-size="14" fill="#1f1230">Diana</text><text x="172" y="232" font-size="13.500" fill="#1f1230">Tu renta vence en 5 días</text></g>
+    </svg><h3>Te avisa a tiempo</h3><p>Sabes cuánto te falta para un tope y cuándo se vence cada fecha.</p><q>¿Me toca declarar renta?</q></li>
   </ol>
+  <p class="nota ej">Ejemplos ilustrativos.<button type="button" class="pausa pausa-pasos" hidden>Pausar</button></p>
 </div></section>
 
 <section class="band alt" id="contabilidad"><div class="wrap">
@@ -354,6 +413,20 @@ els.forEach(function(el){
   if(el.matches('li,article,.plan'))el.style.setProperty('--n',[].indexOf.call(el.parentNode.children,el));
   io.observe(el);
 });
+// "Cómo funciona": se anima un paso a la vez, solo entre los que se están viendo
+(function(){
+  var caja=document.querySelector('.pasos'),lis=q('li',caja),boton=document.querySelector('.pausa-pasos'),ve=[],actual=-1,queda=0,quieto=false;
+  var o=new IntersectionObserver(function(es){es.forEach(function(e){ve[lis.indexOf(e.target.parentNode)]=e.isIntersecting})},{threshold:.6});
+  lis.forEach(function(l){o.observe(l.querySelector('.esce'))});
+  setInterval(function(){
+    if(quieto||document.hidden||!ve.some(Boolean))return;
+    if(actual>=0&&ve[actual]&&(queda-=200)>0)return;
+    do{actual=(actual+1)%3}while(!ve[actual]);
+    queda=4600;lis.forEach(function(l){l.classList.remove('act')});void caja.offsetWidth;lis[actual].classList.add('act');
+  },200);
+  boton.hidden=false;
+  boton.addEventListener('click',function(){quieto=!quieto;boton.textContent=quieto?'Reanudar':'Pausar';caja.classList.toggle('quieta',quieto)});
+})();
 // Menú: subraya la sección que se está leyendo
 var links=q('.links a'),nav=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)links.forEach(function(a){a.classList.toggle('aqui',a.getAttribute('href')==='#'+e.target.id)})})},{rootMargin:'-45% 0px -50% 0px'});
 q('main section[id]').forEach(function(s){nav.observe(s)});
